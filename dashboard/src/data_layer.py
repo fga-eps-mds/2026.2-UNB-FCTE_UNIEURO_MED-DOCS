@@ -402,3 +402,20 @@ def get_qrapids_data(pasta: str = RAW_DATA_DIR, modo: str = MODO_PADRAO) -> Dict
         "comparativo": comparativo,
         "prp": prp,
     }
+
+
+def get_coberturas_por_versao(pasta: str = RAW_DATA_DIR) -> Dict[str, Dict[str, float]]:
+    """
+    Cobertura de testes de cada versão medida de APP e IA, {repositório: {versão: %}}, lida do .json de
+    cada release. O Canvas Analytics a usa na versão de cada release, como o índice Q. Sem os
+    arquivos, o repositório volta vazio, e a cobertura aparece como não medida.
+    """
+    def _do_repositorio(repo):
+        return {
+            v["versao"]: v["base"]["coverage"]
+            for v in qualidade.carregar_versoes(repo, pasta)
+            if v.get("base", {}).get("coverage") is not None
+        }
+
+    return {repo: _ou_padrao(f"cobertura por versão ({repo})", lambda r=repo: _do_repositorio(r), {})
+            for repo in ("APP", "IA")}

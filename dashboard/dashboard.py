@@ -5,7 +5,9 @@ import os
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
+from src import canvas
 from src.aceitacao import pontos_entregues
+from src.canvas_html import COR_DA_FAIXA, html_das_tarefas, html_do_canvas, html_do_resumo, html_do_titulo
 from src.config import (
     FAIXAS_INDICE_EVM,
     MODO_ACEITAS,
@@ -24,6 +26,7 @@ from src.config import (
 )
 from src.theme import apply_custom_theme, render_kpi, get_plotly_layout
 from src.data_layer import (
+    get_coberturas_por_versao,
     get_zenhub_sprints_data,
     get_risks_data,
     get_risks_history,
@@ -1601,6 +1604,87 @@ def render_qrapids_tab(dados: dict, modo: str = MODO_PADRAO):
         _render_qrapids_comparativo(dados["comparativo"], modo)
 
 
+def _grafico_do_canvas(questao: dict, serie: dict) -> go.Figure:
+    """Uma série do canvas nas três releases, com o mínimo e a meta do limiar da questão.
+
+    A meta pode variar por release (a cobertura do cronograma: 85% na R1 e na R2, 90% na R3); nesse
+    caso, ela vira uma linha que acompanha as releases.
+    """
+    minimo, meta = questao["limiar"]["valores"]
+    pontos = serie["pontos"]
+    valores = [p["valor"] for p in pontos]
+    fig = go.Figure(go.Scatter(
+        x=[p["release"] for p in pontos],
+        y=valores,
+        mode="lines+markers+text",
+        text=[p["texto"] if p["valor"] is not None else "" for p in pontos],
+        textposition="top center",
+        line=dict(color=THEME_COLORS["primary"], width=3),
+        marker=dict(size=11, color=[COR_DA_FAIXA[p["faixa"]] for p in pontos],
+                    line=dict(width=1, color="#0F172A")),
+        hovertext=[f"{p['release']}: {p['texto']} ({p['faixa']})" for p in pontos],
+        hoverinfo="text",
+    ))
+    fig.add_hline(y=minimo, line_dash="dash", line_color=THEME_COLORS["warning"])
+    if isinstance(meta, dict):
+        releases = [p["release"] for p in pontos]
+        fig.add_trace(go.Scatter(x=releases, y=[meta.get(r) for r in releases], mode="lines",
+                                 line=dict(dash="dot", color=THEME_COLORS["secondary"], shape="hv"),
+                                 hoverinfo="skip"))
+        maior_meta = max(meta.values())
+    else:
+        fig.add_hline(y=meta, line_dash="dot", line_color=THEME_COLORS["secondary"])
+        maior_meta = meta
+    medidos = [v for v in valores if v is not None]
+    topo = max(medidos + [maior_meta]) * 1.18
+    # Sem cores fixas de texto: o tema do Streamlit (claro ou escuro) colore títulos e eixos.
+    layout = dict(title=dict(text=f"<b>{questao['area']}</b><br><sup>{serie['nome']}</sup>", x=0, xanchor="left"),
+                  height=250, showlegend=False, margin=dict(l=30, r=20, t=60, b=30),
+                  yaxis=dict(range=[0, topo], zeroline=False), xaxis=dict(type="category"))
+    fig.update_layout(**layout)
+    return fig
+
+
+def render_canvas_tab(comparacao_evm: list, qrapids: dict, caracteristicas: dict, riscos_historico: dict,
+                      coberturas: dict = None):
+    """Canvas Analytics do DA-R3: a síntese do semestre no formato do Software Analytics Canvas."""
+    st.markdown(html_do_titulo("Canvas Analytics do semestre"), unsafe_allow_html=True)
+    st.markdown(
+        "Síntese do projeto e do produto da R1 à R3 no **Software Analytics Canvas**, o artefato proposto "
+        "por Choma et al. (SEKE 2019), leitura da aula de qualidade. Cada cartão é uma questão-chave, com os "
+        "blocos do canvas rotulados; a legenda abaixo traz a pergunta-guia de cada bloco, como no artigo. "
+        "Os achados são calculados com os mesmos dados das outras abas e contam só as histórias "
+        "**aceitas**; quando o valor com as histórias em Aceitação PO é diferente, ele aparece ao lado. "
+        f"[Como o canvas foi montado]({canvas.SITE}/metricas/canvas-analytics/)."
+    )
+
+    questoes = canvas.montar(comparacao_evm, qrapids, caracteristicas, riscos_historico, coberturas)
+    st.markdown(html_do_resumo(canvas.resumo(questoes), len(questoes)), unsafe_allow_html=True)
+    st.markdown(html_do_canvas(questoes), unsafe_allow_html=True)
+    st.caption(
+        f"Leituras, metas e tarefas revisadas pela equipe em {canvas.REVISADO_EM}; os achados são "
+        "recalculados a cada coleta. A cor de cada cartão é a faixa da última medida da série principal "
+        "da questão. \\* Índice parcial: calculado sem o sucesso dos testes (ST), que não foi medido nessa "
+        "versão. n/m: não medida."
+    )
+
+    st.markdown(html_do_titulo("Evolução no semestre", subtitulo=True), unsafe_allow_html=True)
+    st.caption("Ponto na cor da faixa. Linha tracejada amarela: mínimo; linha pontilhada verde: meta.")
+    graficos = [(q, s) for q in questoes if q["limiar"]["valores"] for s in q["series"]
+                if any(p["valor"] is not None for p in s["pontos"])]
+    for inicio in range(0, len(graficos), 3):
+        colunas = st.columns(3)
+        for coluna, (questao, serie) in zip(colunas, graficos[inicio:inicio + 3]):
+            with coluna:
+                st.plotly_chart(_grafico_do_canvas(questao, serie), use_container_width=True,
+                                key=f"canvas_{questao['id']}_{serie['nome']}")
+
+    nome, original, pergunta = canvas.BLOCOS[5]
+    st.markdown(html_do_titulo(f"{nome} ({original})", subtitulo=True), unsafe_allow_html=True)
+    st.caption(pergunta)
+    st.markdown(html_das_tarefas(canvas.TAREFAS), unsafe_allow_html=True)
+
+
 def _render_desvios(desvios: list, dimensao: str):
     """O que desviou na dimensão e por quê, do texto mantido pela equipe em desvios_semestre.json."""
     st.markdown("##### O que desviou e por quê")
@@ -1865,7 +1949,11 @@ def main():
     evm_results = compute_release_evm(sprints=sprints_all, releases=RELEASES, modo=modo)
     comparacao_evm = comparar_modos(sprints_all, RELEASES)
 
-    tab_semestre, tab_evm, tab_riscos, tab_processo, tab_qualidade, tab_qrapids, tab_teoria = st.tabs([
+    # O canvas conta sempre só as histórias aceitas, como o Agile EVM; o modo da barra lateral não o muda.
+    qrapids_aceitas = qrapids_data if modo == MODO_ACEITAS else get_qrapids_data(modo=MODO_ACEITAS)
+
+    tab_canvas, tab_semestre, tab_evm, tab_riscos, tab_processo, tab_qualidade, tab_qrapids, tab_teoria = st.tabs([
+        "Canvas Analytics",
         "Planejado × Realizado",
         "Agile EVM e Velocity",
         "Gestão de Riscos",
@@ -1874,6 +1962,10 @@ def main():
         "Q-Rapids e R1 × R2",
         "Memória de Cálculo"
     ])
+
+    with tab_canvas:
+        render_canvas_tab([] if is_sprints_mock else comparacao_evm, qrapids_aceitas, caracteristicas_data,
+                          risks_history, get_coberturas_por_versao())
 
     with tab_semestre:
         render_semestre_tab(sprints_all, get_semestre_data(), is_sprints_mock, modo)

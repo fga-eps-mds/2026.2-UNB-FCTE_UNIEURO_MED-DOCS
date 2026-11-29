@@ -76,7 +76,7 @@ Regras e hipóteses:
 
 ## Planejado × realizado do semestre
 
-A primeira aba compara o planejado e o realizado da R1 à R3 (`src/semestre.py`). As fórmulas, as
+A segunda aba, depois do Canvas Analytics, compara o planejado e o realizado da R1 à R3 (`src/semestre.py`). As fórmulas, as
 unidades e os limites estão em `docs/metricas/medidas-do-dashboard.md`.
 
 - **Custo:** soma do Agile EVM das três releases, com a curva acumulada.
@@ -150,6 +150,8 @@ dashboard/
     ├── processo.py               # Indicadores de processo e comparação R1 × R2
     ├── semestre.py               # Planejado × realizado do semestre (DA-R3)
     ├── pagina_semestre.py        # Tabelas da página do planejado × realizado no site
+    ├── canvas.py                 # Canvas Analytics (DA-R3): blocos, questões, metas, tarefas e achados por release
+    ├── canvas_html.py            # Apresentação do Canvas Analytics em HTML, nos temas claro e escuro
     └── templates.py              # Utilitários de apresentação, incluindo as tabelas da aba Q-Rapids
 └── tests/
     ├── test_semestre.py          # Testes dos cálculos e das tabelas do planejado × realizado
@@ -161,7 +163,8 @@ dashboard/
     ├── test_aceitacao_dados.py   # Testes da leitura dos dados e do processo nos dois modos
     ├── test_metrics_modo.py      # Testes do EVM nos dois modos de pontos entregues
     ├── test_data_layer_qrapids.py  # Testes da leitura resiliente dos dados da aba Q-Rapids
-    └── test_templates_qrapids.py   # Testes das tabelas e dos formatos da aba Q-Rapids
+    ├── test_templates_qrapids.py   # Testes das tabelas e dos formatos da aba Q-Rapids
+    └── test_canvas.py            # Testes do Canvas Analytics: achados, limiares, HTML e a aba
 ```
 
 Os módulos `qualidade.py` e `processo.py` não dependem do Streamlit:
@@ -173,6 +176,31 @@ Os módulos `qualidade.py` e `processo.py` não dependem do Streamlit:
   índice P de cada release, e `processo.comparativo()` devolve a velocidade, a
   cobertura e os defeitos de cada release, a comparação R1 × R2 que o cronograma pede
   para o DA-R2.
+
+### Aba "Canvas Analytics" (DA-R3)
+
+É a primeira aba e a síntese do semestre, no formato do **Software Analytics Canvas** de Choma et al.
+(SEKE 2019, DOI 10.18293/SEKE2019-146). Cada cartão é uma questão-chave (escopo, tempo, custo,
+qualidade do produto, segurança e confiabilidade, testabilidade, processo e fluxo, riscos e pessoas),
+com os blocos do canvas e as perguntas-guia da Figura 1 do artigo: fontes de dados, coleta de dados,
+achados, metas incrementais e limiares de qualidade (mínimo e meta). No fim vêm a evolução de cada índice
+da R1 à R3 e o bloco de implementação do analytics (a fazer, em andamento, feito e impedimentos). A explicação está em
+[`docs/metricas/canvas-analytics.md`](../docs/metricas/canvas-analytics.md).
+
+- **O que é calculado e o que é escrito.** Os achados vêm de `canvas.montar()`, com os mesmos dados das
+  outras abas (`comparar_modos`, `get_qrapids_data`, `get_caracteristicas_data` e `get_risks_history`) e da
+  cobertura de cada versão (`get_coberturas_por_versao`), lida na versão de cada release, como o índice Q.
+  As questões, as fontes, as metas, as leituras e as tarefas são escritas pela equipe em `QUESTOES` e
+  `TAREFAS`, em `canvas.py`, com a data da revisão em `REVISADO_EM`.
+- **Sempre as aceitas.** O canvas conta só as histórias aceitas, como o Agile EVM; o valor com as em
+  Aceitação PO aparece ao lado quando é diferente. O modo da barra lateral não muda o canvas.
+- **Limiares dos planos.** Os limiares numéricos vêm das constantes que as outras abas já usam: faixas do
+  SPI e do CPI (`FAIXAS_INDICE_EVM`, Plano de Custos), faixas do Q-Rapids (`FAIXA_ATENCAO` e
+  `FAIXA_ADEQUADA`, Plano de Qualidade), cobertura de 80% e 90% e a escala única de riscos.
+- **Não medido não é zero.** Release sem dado aparece como `n/m`; pessoas aparece inteira como não medida,
+  porque a autoria por integrante ainda não é coletada.
+- **Tema claro e escuro.** O HTML do canvas herda a cor do texto do tema, e os gráficos não fixam cores de
+  texto, para a aba funcionar nos dois temas.
 
 ### Aba "Q-Rapids e R1 × R2"
 
