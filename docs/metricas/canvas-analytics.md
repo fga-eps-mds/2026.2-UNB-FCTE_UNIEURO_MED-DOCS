@@ -47,7 +47,7 @@ metas, as leituras e as tarefas são **escritas pela equipe** e ficam em `dashbo
 | Custo | O custo está dentro do orçamento? | Plano de Custos e ZenHub | CPI 0,80 / 0,90 (Plano de Custos, seção 6) | Apurar as horas reais por sprint |
 | Qualidade do produto | A qualidade interna do código se mantém? | SonarCloud (APP e IA) | Índice Q 0,60 / 0,80 (Plano de Qualidade, Tabela 3) | D-R2-03, D-R2-04 |
 | Segurança e confiabilidade | O produto tem vulnerabilidades ou defeitos prováveis? | SonarCloud (APP e IA) | Nota B / A | D-R3-03, D-R2-04 |
-| Testabilidade | Os testes dão confiança de que o produto funciona? | SonarCloud e Plano de Testes Funcionais | Cobertura 80% / 90% | D-R3-02 |
+| Testabilidade | Os testes dão confiança de que o produto funciona? | SonarCloud e Plano de Testes Funcionais | Cobertura 80% (Plano de Qualidade) / 85% na R1 e na R2 e 90% na R3 (cronograma) | D-R3-02 |
 | Processo e fluxo | O fluxo de trabalho anda sem travar? | GitHub Actions e ZenHub | P1 e P 0,60 / 0,80 (Plano de Qualidade, Tabela 3) | D-R2-02, D-R3-04 |
 | Riscos | Os riscos mais graves estão sob controle? | Plano de Gestão de Riscos | Todo risco Elevado com resposta / nenhum risco Elevado | D-R2-01, D-R3-05, revisar os riscos |
 | Pessoas | O trabalho está distribuído entre os integrantes? | Autoria no GitHub (não coletada) | Não definido | Coletar a autoria por integrante |
@@ -73,7 +73,7 @@ sucesso dos testes (ST).
 | Qualidade do produto | Índice Q da IA | 0,83\* | 0,90\* | 0,96\* | Adequado |
 | Segurança e confiabilidade | Segurança do APP / da IA | A / A | A / C | A / A | Adequado |
 | Segurança e confiabilidade | Confiabilidade do APP / da IA | A / A | A / C | A / A | Adequado |
-| Testabilidade | Cobertura do APP / da IA | n/m | 98,3% / 95,3% | 98,3% / 95,4% | Adequado |
+| Testabilidade | Cobertura do APP / da IA, na versão de cada release | 96,0% / 0,0% | 98,3% / 95,3% | 97,7% / 95,4% | Adequado |
 | Processo e fluxo | Sucesso do *pipeline* (P1) | 0,94 | 0,99 | 0,97 | Adequado |
 | Processo e fluxo | Índice de processo (P) | 0,98 | 0,89 | 0,69 | Atenção |
 | Processo e fluxo | Pontos planejados por sprint / aceitos | 21 / 21 | 50,5 / 20 | 136,5 / 4 | — |
@@ -86,7 +86,8 @@ sucesso dos testes (ST).
 
 - **Produto.** O produto chega à R3 com a qualidade interna e a segurança na faixa adequada. A IA saiu da nota C
   em segurança e em confiabilidade na R2 e voltou para A, depois da correção priorizada (D-R3-03). A
-  cobertura passou da meta sempre que foi medida, mas o teste de sistema no tablet ainda não foi medido.
+  cobertura do aplicativo ficou acima da meta nas três releases; na IA, a R1 ficou em 0%, porque a única
+  versão medida até ali ainda não tinha testes. O teste de sistema no tablet ainda não foi medido.
 - **Projeto.** O projeto entregou todo o escopo planejado na R1 e na R2, mas a R3 está na faixa crítica em
   escopo, tempo e custo. Há duas causas:
     - a equipe planejou bem acima da velocidade (136,5 pontos por sprint, contra 4 aceitos);

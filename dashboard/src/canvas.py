@@ -20,17 +20,18 @@ nada é digitado à mão, e o que não foi medido aparece como não medido, nunc
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
-from .caracteristicas import faixa_cobertura, faixa_nota, letra
-from .config import FAIXAS_INDICE_EVM, FAIXAS_RISCO
+from .caracteristicas import COBERTURA_MINIMA, faixa_nota, letra
+from .config import (
+    FAIXAS_INDICE_EVM,
+    FAIXAS_RISCO,
+    METAS_COBERTURA,
+    RELEASES_DO_SEMESTRE,
+    TAGS_DAS_RELEASES,
+)
 from .metrics import classificar_indice
 from .qualidade import FAIXA_ADEQUADA, FAIXA_ATENCAO
 from .qualidade import faixa as faixa_qrapids
 
-# Releases principais do semestre. As minor releases ficam de fora para o canvas comparar o mesmo
-# tipo de entrega ao longo do tempo.
-RELEASES_DO_CANVAS = ("R1", "R2", "R3")
-# Tag que fecha cada release principal no repositório do aplicativo.
-TAG_DA_RELEASE = {"R1": "v1.0.0", "R2": "v2.0.0", "R3": "v3.0.0"}
 
 ADEQUADO = "Adequado"
 ATENCAO = "Atenção"
@@ -158,14 +159,17 @@ QUESTOES: List[Dict[str, Any]] = [
         "area": "Testabilidade",
         "questao": "Os testes dão confiança de que o produto funciona?",
         "fontes": ["SonarCloud: cobertura de testes", "Plano de Testes Funcionais: execução no tablet"],
-        "coleta": "Cobertura do SonarCloud no fim de cada release. O SonarCloud não separa os testes por nível "
-                  "(unidade, integração e sistema).",
-        "limiar": {"minimo": "80% (Atenção)", "meta": "90% (Adequado)",
-                   "origem": "Plano de Qualidade e critérios da R3", "valores": (80.0, 90.0)},
+        "coleta": "Cobertura do SonarCloud na versão que representa cada release, a mesma do índice Q. O "
+                  "SonarCloud não separa os testes por nível (unidade, integração e sistema).",
+        "limiar": {"minimo": f"{COBERTURA_MINIMA:.0f}% (Atenção)",
+                   "meta": "85% na R1 e na R2; 90% na R3 (Adequado)",
+                   "origem": "Mínimo do Plano de Qualidade; meta de cada release do cronograma da disciplina",
+                   "valores": (COBERTURA_MINIMA, dict(METAS_COBERTURA))},
         "destaque": 0,
         "metas": [("D-R3-02", "Testar o APK instalado antes de entregar a R3", DECISOES_R3)],
-        "leitura": "A cobertura passou da meta sempre que foi medida, mas ela mostra só que o código é "
-                   "exercitado. As evidências de teste de sistema no tablet ainda não foram medidas.",
+        "leitura": "A cobertura do aplicativo ficou acima da meta nas três releases. Na IA, a R1 ficou em 0%, "
+                   "porque a única versão medida até ali ainda não tinha testes. A cobertura mostra só que o "
+                   "código é exercitado: as evidências de teste de sistema no tablet ainda não foram medidas.",
     },
     {
         "id": "processo",
@@ -261,7 +265,7 @@ def _serie_evm(comparacao: List[Dict[str, Any]], campo: str, faixa_de) -> List[D
     """Índice do Agile EVM por release, só com as aceitas e, entre parênteses, com as em Aceitação PO."""
     por_release = {linha["id"]: linha for linha in comparacao or []}
     pontos = []
-    for release in RELEASES_DO_CANVAS:
+    for release in RELEASES_DO_SEMESTRE:
         linha = por_release.get(release)
         valor = linha["aceitas"].get(campo) if linha else None
         extra = None
@@ -277,7 +281,7 @@ def _serie_evm(comparacao: List[Dict[str, Any]], campo: str, faixa_de) -> List[D
 def _datas_das_tags(avaliacoes_app: List[Dict[str, Any]]) -> Dict[str, datetime]:
     datas = {}
     for avaliacao in avaliacoes_app or []:
-        for release, tag in TAG_DA_RELEASE.items():
+        for release, tag in TAGS_DAS_RELEASES.items():
             if avaliacao.get("versao") == tag and isinstance(avaliacao.get("momento"), datetime):
                 datas.setdefault(release, avaliacao["momento"])
     return datas
@@ -286,8 +290,8 @@ def _datas_das_tags(avaliacoes_app: List[Dict[str, Any]]) -> Dict[str, datetime]
 def _com_data_da_tag(pontos: List[Dict[str, Any]], datas: Dict[str, datetime]) -> List[Dict[str, Any]]:
     for ponto in pontos:
         momento = datas.get(ponto["release"])
-        rotulo = (f"tag {TAG_DA_RELEASE[ponto['release']]} em {momento:%d/%m}" if momento
-                  else f"tag {TAG_DA_RELEASE[ponto['release']]} ainda não publicada")
+        rotulo = (f"tag {TAGS_DAS_RELEASES[ponto['release']]} em {momento:%d/%m}" if momento
+                  else f"tag {TAGS_DAS_RELEASES[ponto['release']]} ainda não publicada")
         ponto["extra"] = f"{ponto['extra']}; {rotulo}" if ponto["extra"] else rotulo
     return pontos
 
@@ -295,7 +299,7 @@ def _com_data_da_tag(pontos: List[Dict[str, Any]], datas: Dict[str, datetime]) -
 def _serie_q(produto: Dict[str, Any], repo: str) -> List[Dict[str, Any]]:
     marcos = (produto or {}).get(repo, {}).get("marcos") or {}
     pontos = []
-    for release in RELEASES_DO_CANVAS:
+    for release in RELEASES_DO_SEMESTRE:
         avaliacao = marcos.get(release)
         q = (avaliacao or {}).get("agregacao", {}).get("Q", {})
         valor = q.get("valor")
@@ -316,24 +320,41 @@ def _caracteristica(caracteristicas: Dict[str, Any], repo: str, release: str, ch
 
 def _serie_nota(caracteristicas: Dict[str, Any], repo: str, chave: str) -> List[Dict[str, Any]]:
     pontos = []
-    for release in RELEASES_DO_CANVAS:
+    for release in RELEASES_DO_SEMESTRE:
         valor = _caracteristica(caracteristicas, repo, release, chave).get("valor")
         pontos.append(_ponto(release, valor, letra(valor), faixa_nota(valor)))
     return pontos
 
 
-def _serie_cobertura(caracteristicas: Dict[str, Any], repo: str) -> List[Dict[str, Any]]:
+def _faixa_cobertura(valor: Optional[float], release: str) -> str:
+    """Adequado a partir da meta do cronograma para a release; Atenção a partir do mínimo do Plano de Qualidade."""
+    if valor is None:
+        return NAO_MEDIDA
+    if valor >= METAS_COBERTURA[release]:
+        return ADEQUADO
+    if valor >= COBERTURA_MINIMA:
+        return ATENCAO
+    return CRITICO
+
+
+def _serie_cobertura(produto: Dict[str, Any], coberturas: Dict[str, Dict[str, float]],
+                     repo: str) -> List[Dict[str, Any]]:
+    """Cobertura da versão que representa cada release, a mesma do índice Q (`qualidade.por_marco`)."""
+    marcos = (produto or {}).get(repo, {}).get("marcos") or {}
+    da_versao = (coberturas or {}).get(repo) or {}
     pontos = []
-    for release in RELEASES_DO_CANVAS:
-        valor = _caracteristica(caracteristicas, repo, release, "testabilidade").get("valor")
+    for release in RELEASES_DO_SEMESTRE:
+        versao = (marcos.get(release) or {}).get("versao")
+        valor = da_versao.get(versao) if versao else None
         texto = None if valor is None else f"{_numero(valor, 1)}%"
-        pontos.append(_ponto(release, valor, texto, faixa_cobertura(valor)))
+        extra = f"versão {versao}" if valor is not None else None
+        pontos.append(_ponto(release, valor, texto, _faixa_cobertura(valor, release), extra))
     return pontos
 
 
 def _serie_processo(processo: Dict[str, Any], comparativo: Dict[str, Any], campo: str) -> List[Dict[str, Any]]:
     pontos = []
-    for release in RELEASES_DO_CANVAS:
+    for release in RELEASES_DO_SEMESTRE:
         dados = (processo or {}).get(release) or {}
         valor = dados.get("P") if campo == "P" else (dados.get("indicadores") or {}).get(campo)
         extra = None
@@ -352,7 +373,7 @@ def _serie_riscos(historico: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Riscos de grau Elevado na última revisão de cada release do Plano de Gestão de Riscos."""
     revisoes = sorted((historico or {}).get("revisoes") or [], key=lambda r: r.get("data") or "")
     pontos = []
-    for release in RELEASES_DO_CANVAS:
+    for release in RELEASES_DO_SEMESTRE:
         da_release = [r for r in revisoes if r.get("release") == release]
         if not da_release:
             pontos.append(_ponto(release, None, None, NAO_MEDIDA))
@@ -371,7 +392,7 @@ def _serie_riscos(historico: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def _sem_medida() -> List[Dict[str, Any]]:
-    return [_ponto(release, None, None, NAO_MEDIDA) for release in RELEASES_DO_CANVAS]
+    return [_ponto(release, None, None, NAO_MEDIDA) for release in RELEASES_DO_SEMESTRE]
 
 
 def montar(
@@ -379,13 +400,15 @@ def montar(
     qrapids: Dict[str, Any],
     caracteristicas: Dict[str, Any],
     riscos_historico: Dict[str, Any],
+    coberturas: Optional[Dict[str, Dict[str, float]]] = None,
 ) -> List[Dict[str, Any]]:
     """
     As questões do canvas com os achados de cada release.
 
     `comparacao_evm` é o EVM nos dois modos (`metrics.comparar_modos`); `qrapids`, o retorno de
     `get_qrapids_data` no modo "somente aceitas"; `caracteristicas`, o de `get_caracteristicas_data`;
-    `riscos_historico`, o de `get_risks_history`. Cada questão ganha `series`, uma lista de
+    `riscos_historico`, o de `get_risks_history`; `coberturas`, o de `get_coberturas_por_versao`
+    ({repositório: {versão: cobertura em %}}), lido na versão de cada release, como o índice Q. Cada questão ganha `series`, uma lista de
     {nome, valores (limiar numérico ou None), pontos}, e `situacao`, a faixa da última medida da série
     em destaque.
     """
@@ -405,8 +428,8 @@ def montar(
             ("Confiabilidade do APP", _serie_nota(caracteristicas, "APP", "confiabilidade")),
             ("Confiabilidade da IA", _serie_nota(caracteristicas, "IA", "confiabilidade")),
         ],
-        "testabilidade": [("Cobertura do APP", _serie_cobertura(caracteristicas, "APP")),
-                          ("Cobertura da IA", _serie_cobertura(caracteristicas, "IA"))],
+        "testabilidade": [("Cobertura do APP", _serie_cobertura(produto, coberturas, "APP")),
+                          ("Cobertura da IA", _serie_cobertura(produto, coberturas, "IA"))],
         "processo": [("Sucesso do pipeline (P1)", _serie_processo(processo, comparativo, "P1")),
                      ("Índice de processo (P)", _serie_processo(processo, comparativo, "P"))],
         "riscos": [("Riscos de grau Elevado", _serie_riscos(riscos_historico))],

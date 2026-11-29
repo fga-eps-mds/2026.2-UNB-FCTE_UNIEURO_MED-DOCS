@@ -13,6 +13,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src import canvas  # noqa: E402
+from src.config import RELEASES_DO_SEMESTRE  # noqa: E402
 from src.canvas_html import html_das_tarefas, html_do_canvas, html_do_resumo  # noqa: E402
 from src.qualidade import BRASILIA  # noqa: E402
 
@@ -70,6 +71,7 @@ CARACTERISTICAS = {
     "IA": [caracteristica("R1"), caracteristica("R2", seguranca=3.0, confiabilidade=3.0),
            caracteristica("R3", cobertura=70.0)],
 }
+COBERTURAS = {"APP": {"v1.0.0": 96.0, "v2.0.0": 98.3, "v2.1.27": 85.0}, "IA": {"v2.0.0": 70.0}}
 RISCOS = {"revisoes": [
     revisao("R3", "2026-11-08", {"R01": (3, 5), "R06": (5, 4), "R11": (5, 4), "R12": (3, 3)}),
     revisao("R3", "2026-11-01", {"R01": (3, 5), "R06": (2, 3)}),
@@ -77,8 +79,9 @@ RISCOS = {"revisoes": [
 ]}
 
 
-def montar(comparacao=COMPARACAO, qrapids=QRAPIDS, caracteristicas=CARACTERISTICAS, riscos=RISCOS):
-    return {q["id"]: q for q in canvas.montar(comparacao, qrapids, caracteristicas, riscos)}
+def montar(comparacao=COMPARACAO, qrapids=QRAPIDS, caracteristicas=CARACTERISTICAS, riscos=RISCOS,
+           coberturas=COBERTURAS):
+    return {q["id"]: q for q in canvas.montar(comparacao, qrapids, caracteristicas, riscos, coberturas)}
 
 
 def pontos(questao, serie=0):
@@ -99,7 +102,7 @@ class AchadosTest(unittest.TestCase):
     def test_sem_dado_a_release_aparece_como_nao_medida_e_nunca_como_zero(self):
         escopo = pontos(montar(comparacao=[])["escopo"])
 
-        for release in canvas.RELEASES_DO_CANVAS:
+        for release in RELEASES_DO_SEMESTRE:
             self.assertIsNone(escopo[release]["valor"])
             self.assertEqual(escopo[release]["texto"], "n/m")
             self.assertEqual(escopo[release]["faixa"], canvas.NAO_MEDIDA)
@@ -138,15 +141,31 @@ class AchadosTest(unittest.TestCase):
         self.assertEqual([s["nome"] for s in seguranca["series"]],
                          ["Segurança do APP", "Segurança da IA", "Confiabilidade do APP", "Confiabilidade da IA"])
 
-    def test_cobertura_usa_as_faixas_de_80_e_90(self):
+    def test_cobertura_e_a_da_versao_de_cada_release_contra_a_meta_do_cronograma(self):
         testabilidade = montar()["testabilidade"]
         app, ia = pontos(testabilidade, 0), pontos(testabilidade, 1)
 
-        self.assertEqual(app["R1"]["faixa"], canvas.NAO_MEDIDA)
+        self.assertEqual(app["R1"]["texto"], "96,0%")
+        self.assertEqual(app["R1"]["extra"], "versão v1.0.0")
         self.assertEqual(app["R2"]["texto"], "98,3%")
         self.assertEqual(app["R2"]["faixa"], canvas.ADEQUADO)
+        # 85% atinge a meta da R1 e da R2, mas não a de 90% da R3: fica em Atenção (acima dos 80%).
         self.assertEqual(app["R3"]["faixa"], canvas.ATENCAO)
-        self.assertEqual(ia["R3"]["faixa"], canvas.CRITICO)
+        self.assertEqual(ia["R1"]["faixa"], canvas.NAO_MEDIDA)  # marco sem versão medida
+        self.assertEqual(ia["R2"]["faixa"], canvas.CRITICO)
+
+    def test_a_meta_de_cobertura_e_a_mesma_do_planejado_x_realizado(self):
+        limiar = {q["id"]: q["limiar"] for q in canvas.QUESTOES}["testabilidade"]
+
+        self.assertEqual(limiar["valores"], (80.0, {"R1": 85.0, "R2": 85.0, "R3": 90.0}))
+        cobertura_85 = montar(coberturas={"APP": {"v1.0.0": 85.0, "v2.0.0": 85.0, "v2.1.27": 85.0}})
+        faixas = [p["faixa"] for p in cobertura_85["testabilidade"]["series"][0]["pontos"]]
+        self.assertEqual(faixas, [canvas.ADEQUADO, canvas.ADEQUADO, canvas.ATENCAO])
+
+    def test_sem_a_cobertura_da_versao_a_release_fica_nao_medida(self):
+        testabilidade = montar(coberturas={})["testabilidade"]
+
+        self.assertTrue(all(p["texto"] == "n/m" for s in testabilidade["series"] for p in s["pontos"]))
 
     def test_processo_mostra_o_pipeline_o_indice_e_o_planejado_contra_a_velocidade(self):
         processo = montar()["processo"]
@@ -220,7 +239,7 @@ class ConteudoDoCanvasTest(unittest.TestCase):
         self.assertEqual(limiares["tempo"], (0.80, 0.90))
         self.assertEqual(limiares["custo"], (0.80, 0.90))
         self.assertEqual(limiares["qualidade"], (0.60, 0.80))
-        self.assertEqual(limiares["testabilidade"], (80.0, 90.0))
+        self.assertEqual(limiares["testabilidade"][0], 80.0)
 
     def test_os_blocos_sao_os_sete_da_figura_1_do_artigo(self):
         self.assertEqual([original for _nome, original, _pergunta in canvas.BLOCOS], [

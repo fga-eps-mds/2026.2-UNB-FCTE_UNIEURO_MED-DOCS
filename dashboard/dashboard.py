@@ -26,6 +26,7 @@ from src.config import (
 )
 from src.theme import apply_custom_theme, render_kpi, get_plotly_layout
 from src.data_layer import (
+    get_coberturas_por_versao,
     get_zenhub_sprints_data,
     get_risks_data,
     get_risks_history,
@@ -1620,7 +1621,11 @@ def render_qrapids_tab(dados: dict, modo: str = MODO_PADRAO):
 
 
 def _grafico_do_canvas(questao: dict, serie: dict) -> go.Figure:
-    """Uma série do canvas nas três releases, com o mínimo e a meta do limiar da questão."""
+    """Uma série do canvas nas três releases, com o mínimo e a meta do limiar da questão.
+
+    A meta pode variar por release (a cobertura do cronograma: 85% na R1 e na R2, 90% na R3); nesse
+    caso, ela vira uma linha que acompanha as releases.
+    """
     minimo, meta = questao["limiar"]["valores"]
     pontos = serie["pontos"]
     valores = [p["valor"] for p in pontos]
@@ -1637,9 +1642,17 @@ def _grafico_do_canvas(questao: dict, serie: dict) -> go.Figure:
         hoverinfo="text",
     ))
     fig.add_hline(y=minimo, line_dash="dash", line_color=THEME_COLORS["warning"])
-    fig.add_hline(y=meta, line_dash="dot", line_color=THEME_COLORS["secondary"])
+    if isinstance(meta, dict):
+        releases = [p["release"] for p in pontos]
+        fig.add_trace(go.Scatter(x=releases, y=[meta.get(r) for r in releases], mode="lines",
+                                 line=dict(dash="dot", color=THEME_COLORS["secondary"], shape="hv"),
+                                 hoverinfo="skip"))
+        maior_meta = max(meta.values())
+    else:
+        fig.add_hline(y=meta, line_dash="dot", line_color=THEME_COLORS["secondary"])
+        maior_meta = meta
     medidos = [v for v in valores if v is not None]
-    topo = max(medidos + [meta]) * 1.18
+    topo = max(medidos + [maior_meta]) * 1.18
     # Sem cores fixas de texto: o tema do Streamlit (claro ou escuro) colore títulos e eixos.
     layout = dict(title=dict(text=f"<b>{questao['area']}</b><br><sup>{serie['nome']}</sup>", x=0, xanchor="left"),
                   height=250, showlegend=False, margin=dict(l=30, r=20, t=60, b=30),
@@ -1648,7 +1661,8 @@ def _grafico_do_canvas(questao: dict, serie: dict) -> go.Figure:
     return fig
 
 
-def render_canvas_tab(comparacao_evm: list, qrapids: dict, caracteristicas: dict, riscos_historico: dict):
+def render_canvas_tab(comparacao_evm: list, qrapids: dict, caracteristicas: dict, riscos_historico: dict,
+                      coberturas: dict = None):
     """Canvas Analytics do DA-R3: a síntese do semestre no formato do Software Analytics Canvas."""
     st.markdown(html_do_titulo("Canvas Analytics do semestre"), unsafe_allow_html=True)
     st.markdown(
@@ -1660,7 +1674,7 @@ def render_canvas_tab(comparacao_evm: list, qrapids: dict, caracteristicas: dict
         f"[Como o canvas foi montado]({canvas.SITE}/metricas/canvas-analytics/)."
     )
 
-    questoes = canvas.montar(comparacao_evm, qrapids, caracteristicas, riscos_historico)
+    questoes = canvas.montar(comparacao_evm, qrapids, caracteristicas, riscos_historico, coberturas)
     st.markdown(html_do_resumo(canvas.resumo(questoes), len(questoes)), unsafe_allow_html=True)
     st.markdown(html_do_canvas(questoes), unsafe_allow_html=True)
     st.caption(
@@ -1765,7 +1779,7 @@ def main():
 
     with tab_canvas:
         render_canvas_tab([] if is_sprints_mock else comparacao_evm, qrapids_aceitas, caracteristicas_data,
-                          risks_history)
+                          risks_history, get_coberturas_por_versao())
 
     with tab_evm:
         render_evm_tab(evm_results, sprints_data, is_sprints_mock, modo, comparacao_evm)

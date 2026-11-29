@@ -161,7 +161,8 @@ da R1 à R3 e o bloco de implementação do analytics (a fazer, em andamento, fe
 [`docs/metricas/canvas-analytics.md`](../docs/metricas/canvas-analytics.md).
 
 - **O que é calculado e o que é escrito.** Os achados vêm de `canvas.montar()`, com os mesmos dados das
-  outras abas (`comparar_modos`, `get_qrapids_data`, `get_caracteristicas_data` e `get_risks_history`).
+  outras abas (`comparar_modos`, `get_qrapids_data`, `get_caracteristicas_data` e `get_risks_history`) e da
+  cobertura de cada versão (`get_coberturas_por_versao`), lida na versão de cada release, como o índice Q.
   As questões, as fontes, as metas, as leituras e as tarefas são escritas pela equipe em `QUESTOES` e
   `TAREFAS`, em `canvas.py`, com a data da revisão em `REVISADO_EM`.
 - **Sempre as aceitas.** O canvas conta só as histórias aceitas, como o Agile EVM; o valor com as em
