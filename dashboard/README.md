@@ -14,6 +14,7 @@ O painel consolida os indicadores gerenciais e de processo exigidos para a prime
 - **Matriz de Riscos**: Mapa de calor 5x5 (Probabilidade x Impacto) com a escala única do plano de riscos (Baixo 1–5, Médio 6–12, Elevado 15–25), planos de mitigação, riscos concretizados e histórico por sprint.
 - **Processo e CI/CD**: Taxa de sucesso de pipelines e tempo mediano de execução (a mediana evita que execuções atípicas distorçam o indicador).
 - **Qualidade de Produto**: abre com as quatro características do Plano de Qualidade (segurança, confiabilidade, manutenibilidade e testabilidade) na release escolhida, com a faixa (Adequado, Atenção ou Crítico) e o sentido da mudança em relação à release anterior, por repositório de código (APP/IA). As medidas do SonarCloud (cobertura, bugs, vulnerabilidades, code smells, security hotspots e notas) ficam num bloco de detalhe recolhido. Característica sem dado aparece como n/m, nunca como zero. A regra está em `src/caracteristicas.py`: o valor da release é o último ponto do histórico do SonarCloud até o fim dela, a release em andamento usa o mais recente, as notas A, B e C a E dão as faixas e a cobertura de 90% e 80% dá as da testabilidade. O SonarCloud não separa os testes por nível e os hotspots revisados não são coletados; as duas lacunas aparecem na tela.
+- **Planejado × Realizado (DA-R3)**: custo, tempo, escopo e qualidade da R1 à R3, com o que desviou e por quê.
 - **Q-Rapids e R1 × R2 (DA-R2)**: índice de qualidade do produto (Q) com métricas, fatores e características por release, indicadores de processo (P1 a P3 e P) e a comparação de velocidade, cobertura e defeitos entre as releases.
 
 ---
@@ -73,6 +74,24 @@ Regras e hipóteses:
 - **Sem a coluna coletada.** Se o ZenHub recusar as duas formas, a coleta volta às consultas anteriores, imprime no log os campos que a API realmente tem (`Esquema: campos de Issue: ...`) e o painel avisa que a coluna não foi coletada: os dois modos mostram o mesmo valor, sem inventar dado. Como alternativa, o arquivo `analytics-raw-data/aceitacao_po_manual.json`, no formato `{"issues": [7, 8]}`, com os números das issues que estão na coluna, é usado somente nessa situação. Ele precisa ser mantido à mão e não deve listar histórias já fechadas, que contariam duas vezes.
 - **Leitura.** O modo "entregues" mostra trabalho entregue, mas ainda não validado. Ao apresentar um número, cite o modo.
 
+## Planejado × realizado do semestre
+
+A primeira aba compara o planejado e o realizado da R1 à R3 (`src/semestre.py`). As fórmulas, as
+unidades e os limites estão em `docs/metricas/medidas-do-dashboard.md`.
+
+- **Custo:** soma do Agile EVM das três releases, com a curva acumulada.
+- **Tempo:** publicação da tag no APP contra a data da release (`TAGS_DAS_RELEASES`), e data do
+  aceite completo contra o fim de cada release e sprint.
+- **Escopo:** histórias e pontos planejados, aceitos, em Aceitação PO e não concluídos. Os pontos
+  são os do EVM.
+- **Qualidade:** Q e cobertura por release contra as metas (`METAS_COBERTURA`).
+- **Causas:** texto da equipe em `analytics-raw-data/desvios_semestre.json`, com `dimensao`
+  (`custo`, `tempo`, `escopo` ou `qualidade`), `desvio`, `causa` e `fontes`.
+
+Sem `zenhub_analytics.json`, a aba não compara nada, para não calcular desvio sobre dado de exemplo.
+
+---
+
 ## Tecnologias Utilizadas
 
 - **Linguagem**: Python 3.10+
@@ -116,7 +135,6 @@ dashboard/
 ├── dashboard.py                  # Ponto de entrada do Streamlit
 ├── requirements.txt              # Dependências do projeto
 ├── README.md                     # Documentação de execução e arquitetura
-├── historico_analises/           # Pareceres técnicos salvos localmente
 └── src/
     ├── __init__.py
     ├── config.py                 # Configurações globais e paleta visual
@@ -126,8 +144,11 @@ dashboard/
     ├── aceitacao.py              # Histórias em Aceitação PO e os pontos entregues por modo
     ├── qualidade.py              # Q-Rapids: métricas m1 a m8, fatores, características e índice Q
     ├── processo.py               # Indicadores de processo e comparação R1 × R2
+    ├── semestre.py               # Planejado × realizado do semestre (DA-R3)
     └── templates.py              # Utilitários de apresentação, incluindo as tabelas da aba Q-Rapids
 └── tests/
+    ├── test_semestre.py          # Testes dos cálculos e das tabelas do planejado × realizado
+    ├── test_aba_semestre.py      # Testes da aba Planejado × Realizado
     ├── test_qualidade.py         # Testes das fórmulas do Plano de Qualidade
     ├── test_processo.py          # Testes dos indicadores de processo
     ├── test_aceitacao.py         # Testes das histórias em Aceitação PO
@@ -178,6 +199,8 @@ python3 -m unittest discover tests
 O dashboard lê os arquivos `.json` em `../analytics-raw-data/`:
 - `zenhub_analytics.json`: Dados de sprints (pontos planejados e entregues por sprint, e por issue o id, o número, a estimativa e a coluna).
 - `aceitacao_po_manual.json` (opcional): números das issues em Aceitação PO, usado só quando a coleta não trouxe a coluna.
+- `GitHub_API-Releases-*.json`: tags publicadas, com a data, usadas no tempo das releases.
+- `desvios_semestre.json`: causas dos desvios do planejado × realizado, escritas pela equipe.
 - `riscos_analytics.json`: classificação atual dos riscos (probabilidade, impacto, ação).
 - `riscos_historico.json`: revisões de riscos por sprint realizada e riscos concretizados (data, impacto e resposta). Revisões com data futura são descartadas.
 - `GitHub_API-Runs-*.json`: Histórico de execuções das GitHub Actions.
