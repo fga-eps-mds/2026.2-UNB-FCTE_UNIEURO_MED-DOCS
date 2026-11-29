@@ -20,8 +20,9 @@ Esta página descreve quais arquivos existem, quem os gera e o que falta.
 | `riscos_historico.json` | Histórico por sprint e riscos concretizados | Plano de Riscos | Transcrito à mão a cada sprint review |
 | `fga-eps-mds-<repositório>-<data>-vX.Y.Z.json` | Métricas de cada versão do produto | Pipeline de release de APP e IA | Em revisão — ver [Métricas por versão](#metricas-por-versao-do-produto) |
 | `Sonar_API-Issues-*.json` | Q-Rapids, métricas m7 e m8 | API do SonarCloud | Automatizado — ver [Problemas do SonarCloud](#problemas-do-sonarcloud-e-branches-das-releases) |
-| `GitHub_API-Releases-*.json` | Q-Rapids, branch medida por release | API do GitHub | Automatizado |
+| `GitHub_API-Releases-*.json` | Q-Rapids, branch medida por release, e datas de publicação das releases | API do GitHub | Automatizado |
 | `GitHub_API-Bugs-*.json` | Comparação de defeitos entre releases | API do GitHub | Automatizado |
+| `desvios_semestre.json` | Causas dos desvios do [planejado × realizado](planejado-x-realizado.md) | Texto da equipe | Escrito à mão |
 
 **Fonte:** [Vitor Carvalho Pereira](https://github.com/vcpVitor), 2026
 
@@ -265,3 +266,4 @@ do plano (Baixo 1–5, Médio 6–12, Elevado 15–25).
 | `1.5` | 25/10/2026 | Histórico de riscos por sprint e riscos concretizados (`riscos_historico.json`) | Nicollas Martins | |
 | `1.6` | 11/11/2026 | Estado e data de fechamento de cada issue, e atribuição do aceite tardio à sprint de origem | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | |
 | `1.7` | 16/11/2026 | O aceite tardio passa a contar na sprint em que a história foi cotada | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | |
+| `1.8` | 29/11/2026 | Inclusão do `desvios_semestre.json`, com as causas dos desvios do semestre | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | |
