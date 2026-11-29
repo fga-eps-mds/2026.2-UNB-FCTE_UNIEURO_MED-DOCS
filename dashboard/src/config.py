@@ -27,7 +27,6 @@ _DASH_ROOT = os.path.dirname(_CURRENT_DIR)
 _DOCS_ROOT = os.path.dirname(_DASH_ROOT)
 
 RAW_DATA_DIR = os.path.join(_DOCS_ROOT, "analytics-raw-data")
-ANALYSIS_NOTES_DIR = os.path.join(_DASH_ROOT, "historico_analises")
 
 FUSO_BRASILIA = "America/Sao_Paulo"
 
@@ -42,6 +41,13 @@ RELEASES = [
     {"id": "R3", "nome": "Release 3", "inicio": "2026-10-27", "fim": "2026-11-30", "bac_brl": 15744.66},
     {"id": "RF", "nome": "Release final", "inicio": "2026-12-01", "fim": "2026-12-07", "bac_brl": 3148.93},
 ]
+
+# Releases comparadas no planejado × realizado do semestre (DA-R3). A release final fica de fora.
+RELEASES_DO_SEMESTRE = ("R1", "R2", "R3")
+# A release é realizada quando a tag dela é publicada no APP.
+TAGS_DAS_RELEASES = {"R1": "v1.0.0", "R2": "v2.0.0", "R3": "v3.0.0"}
+# Cobertura mínima de testes que o cronograma pede em cada release, em %.
+METAS_COBERTURA = {"R1": 85.0, "R2": 85.0, "R3": 90.0}
 
 # Limites do SPI e do CPI para a tomada de decisão, do Plano de Custos (seção 6):
 # Adequado a partir de 0,90, Atenção de 0,80 a 0,89 e Crítico abaixo de 0,80.

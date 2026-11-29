@@ -14,7 +14,7 @@ from src.config import (
     ORGANIZATION,
     PROJECT_PREFIX,
     RELEASES,
-    ANALYSIS_NOTES_DIR,
+    RELEASES_DO_SEMESTRE,
     ROTULOS_MODO,
     ROTULOS_IMPACTO,
     ROTULOS_PROBABILIDADE,
@@ -31,6 +31,7 @@ from src.data_layer import (
     get_caracteristicas_data,
     get_sonar_metrics_data,
     get_qrapids_data,
+    get_semestre_data,
     get_latest_collection_timestamp
 )
 from src.metrics import (
@@ -41,6 +42,7 @@ from src.metrics import (
     revisoes_realizadas,
     tabela_historico_riscos,
 )
+from src import semestre
 from src.processo import INDICADORES
 from src.qualidade import BRASILIA, FAIXA_ADEQUADA, FAIXA_ATENCAO, METRICAS, QUEDA_RELEVANTE, faixa
 from src.templates import (
@@ -58,6 +60,11 @@ from src.templates import (
     serie_do_indice,
     tabela_caracteristicas,
     tabela_comparativo,
+    tabela_custo_semestre,
+    tabela_datas_releases,
+    tabela_datas_sprints,
+    tabela_escopo_semestre,
+    tabela_qualidade_semestre,
     tabela_detalhe,
     tabela_lado_a_lado,
     tabela_de_custo_por_release,
@@ -731,29 +738,6 @@ def render_evm_tab(evm: dict, velocity_sprints: list, is_mock: bool, modo: str =
         file_name=f"auditoria_evm_{PROJECT_PREFIX.lower()}_{agora_brasilia().strftime('%Y%m%d')}.csv",
         mime="text/csv"
     )
-
-    st.markdown("---")
-    st.markdown("### Parecer Técnico e Análise da Sprint")
-    os.makedirs(ANALYSIS_NOTES_DIR, exist_ok=True)
-    
-    hoje_str = agora_brasilia().strftime("%Y-%m-%d")
-    arquivo_nota = os.path.join(ANALYSIS_NOTES_DIR, f"{hoje_str}_analise_gerencial.txt")
-    
-    conteudo_salvo = ""
-    if os.path.exists(arquivo_nota):
-        with open(arquivo_nota, "r", encoding="utf-8") as f:
-            conteudo_salvo = f.read()
-
-    parecer = st.text_area(
-        "Registro de justificativas técnicas para variações de escopo, velocity ou cronograma:",
-        value=conteudo_salvo,
-        placeholder="Ex: Na Sprint 2, a equipe ampliou a produtividade com a entrega do módulo de autenticação...",
-        height=100
-    )
-    if st.button("Salvar Parecer Localmente"):
-        with open(arquivo_nota, "w", encoding="utf-8") as f:
-            f.write(parecer)
-        st.success(f"Parecer registrado em: {os.path.basename(arquivo_nota)}")
 
 
 def _data_br(iso: str) -> str:
@@ -1617,6 +1601,207 @@ def render_qrapids_tab(dados: dict, modo: str = MODO_PADRAO):
         _render_qrapids_comparativo(dados["comparativo"], modo)
 
 
+def _render_desvios(desvios: list, dimensao: str):
+    """O que desviou na dimensão e por quê, do texto mantido pela equipe em desvios_semestre.json."""
+    st.markdown("##### O que desviou e por quê")
+    da_dimensao = [d for d in desvios if d.get("dimensao") == dimensao]
+    if not da_dimensao:
+        st.info("A equipe ainda não registrou a causa dos desvios desta dimensão.")
+        return
+    for item in da_dimensao:
+        fontes = ", ".join(item.get("fontes") or []) or "sem fonte registrada"
+        # O cifrão do Streamlit abre uma fórmula; o `\\$` imprime o "R$".
+        texto = f"**Desvio:** {item.get('desvio', '')}\n\n**Causa:** {item.get('causa', '')}"
+        with st.container(border=True):
+            st.markdown(texto.replace("$", "\\$"))
+            st.caption(f"Fontes: {fontes}")
+
+
+def _render_semestre_custo(custo: dict, curva: list, outro_total: dict, modo: str, escopo: dict):
+    st.markdown("#### Custo")
+    total = custo["total"]
+    if not total:
+        st.info("Nenhuma release do semestre começou, então não há EVM para somar.")
+        return
+
+    def _indice(valor):
+        return "N/A" if valor is None else f"{valor:.2f}"
+
+    def _mil(valor):
+        # No cartão o valor vai em milhares, para não quebrar a linha; o exato está na tabela.
+        return "N/A" if valor is None else f"R$ {valor / 1000:.1f} mil".replace(".", ",")
+
+    colunas = st.columns(4)
+    with colunas[0]:
+        render_kpi("PV do semestre", _mil(total["pv"]), f"De um BAC de {_mil(total['bac'])}")
+    with colunas[1]:
+        render_kpi("EV do semestre", _mil(total["ev"]), "Valor do que foi entregue")
+    with colunas[2]:
+        render_kpi("AC do semestre", _mil(total["ac"]), "Estimado: igual ao PV")
+    with colunas[3]:
+        render_kpi("SPI do semestre", _indice(total["spi"]),
+                   f"CPI {_indice(total['cpi'])} · {classificar_indice(total['spi']) or 'Sem faixa'}",
+                   color=_cor_do_indice(total["spi"], False))
+
+    st.dataframe(tabela_custo_semestre(custo), use_container_width=True, hide_index=True)
+
+    outro = MODO_ENTREGUES if modo == MODO_ACEITAS else MODO_ACEITAS
+    if outro_total:
+        st.caption(
+            f"Modo atual: {_rotulo_em_frase(modo)}. No modo {_rotulo_em_frase(outro)}, o SPI do semestre "
+            f"seria {_indice(outro_total['spi'])}. O AC é estimado pela linha de base, sem custo real "
+            "apurado, e por isso o CPI repete o SPI. A release final fica fora deste total."
+        )
+
+    pontos = escopo["total"]
+    r1 = next((r for r in custo["linhas"] if r["id"] == "R1"), None)
+    if pontos and r1 and pontos["pontos_planejados"] and total["ev"] is not None and total["bac"]:
+        entregues = pontos_entregues(pontos["pontos_aceitos"], pontos["pontos_em_aceitacao"], modo)
+        planejados_r1 = next(x["pontos_planejados"] for x in escopo["linhas"] if x["release"] == "R1")
+        st.warning(
+            f"Leia o SPI junto com o escopo. A R1 tem {r1['bac'] / total['bac']:.0%} do orçamento do semestre "
+            f"(inclui a compra dos computadores) e {planejados_r1:.0f} dos {pontos['pontos_planejados']:.0f} "
+            f"pontos planejados. Em pontos, o semestre entregou {entregues / pontos['pontos_planejados']:.0%} "
+            f"({entregues:.0f} de {pontos['pontos_planejados']:.0f})."
+        )
+
+    if curva:
+        datas = [p["data"].isoformat() for p in curva]
+        fig = go.Figure()
+        for chave, nome, cor, traco in (("pv", "PV (planejado)", "#94A3B8", "solid"),
+                                        ("ac", "AC (estimado = PV)", "#FBBF24", "dot"),
+                                        ("ev", "EV (realizado)", "#38BDF8", "solid")):
+            fig.add_trace(go.Scatter(
+                x=datas, y=[p[chave] for p in curva], name=nome, mode="lines",
+                line=dict(color=cor, width=3, dash=traco),
+                hovertemplate="%{x|%d/%m/%Y}<br>" + nome + ": R$ %{y:,.2f}<extra></extra>"
+            ))
+        fig.update_layout(get_plotly_layout("Custo acumulado do semestre", height=380, y_title="R$"))
+        fig.update_layout(xaxis=dict(tickformat="%d/%m"), yaxis=dict(tickprefix="R$ ", rangemode="tozero"))
+        st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+
+
+def _render_semestre_tempo(releases: list, sprints: list):
+    st.markdown("#### Tempo")
+    st.markdown("##### Releases")
+    st.dataframe(tabela_datas_releases(releases), use_container_width=True, hide_index=True)
+    st.caption(
+        "A release é realizada quando a tag dela é publicada no APP. O aceite completo é o dia em que a "
+        "última história cotada na release foi fechada, depois do aceite do PO."
+    )
+    st.markdown("##### Sprints")
+    st.dataframe(tabela_datas_sprints(sprints), use_container_width=True, hide_index=True)
+    st.caption(
+        "As sprints do ZenHub têm datas fixas de duas semanas, que não mostram atraso. Por isso o realizado "
+        "é a data em que as histórias cotadas na sprint terminaram de ser aceitas. \"Sem história nova\" é a "
+        "sprint que só trabalha o que veio das anteriores. Sprints de preparação, sem pontos, ficam de fora."
+    )
+
+
+def _render_semestre_escopo(escopo: dict):
+    st.markdown("#### Escopo")
+    if not escopo["linhas"]:
+        st.info("Ainda não há release iniciada para comparar.")
+        return
+    for medida, titulo in (("historias", "Histórias"), ("pontos", "Pontos de história")):
+        st.markdown(f"##### {titulo}")
+        st.dataframe(tabela_escopo_semestre(escopo, medida), use_container_width=True, hide_index=True)
+    st.caption(
+        "Cada história conta uma vez, na release em que foi cotada. Aceita é a história fechada, e em "
+        "aceitação é a entregue sem o aceite formal do PO. Os pontos são os mesmos da aba de EVM."
+    )
+
+    ids = [r["release"] for r in escopo["linhas"]]
+    fig = go.Figure()
+    for campo, nome, cor in (("pontos_aceitos", "Aceitos", THEME_COLORS["secondary"]),
+                             ("pontos_em_aceitacao", "Em Aceitação PO", THEME_COLORS["warning"]),
+                             ("pontos_nao_concluidos", "Não concluídos", THEME_COLORS["danger"])):
+        valores = [r[campo] for r in escopo["linhas"]]
+        fig.add_trace(go.Bar(
+            x=ids, y=valores, name=nome, marker_color=cor,
+            hovertemplate="<b>%{x}</b><br>" + nome + ": %{y:.0f} pontos<extra></extra>"
+        ))
+    layout = _layout_barras("Pontos planejados por release e o que aconteceu com eles", "Pontos de história", 380)
+    layout["barmode"] = "stack"
+    fig.update_layout(layout)
+    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+
+
+def _render_semestre_qualidade(qualidade_por_repo: dict):
+    st.markdown("#### Qualidade")
+    linhas = [linha for repo in qualidade_por_repo.values() for linha in repo]
+    if not linhas:
+        st.info("Ainda não há versões medidas em `analytics-raw-data/`.")
+        return
+    st.dataframe(tabela_qualidade_semestre(linhas), use_container_width=True, hide_index=True)
+    st.caption(
+        "Cada release é a última versão medida até a data dela. "
+        "O planejado é o índice Q na faixa adequada do Plano de Qualidade e a cobertura mínima do "
+        "cronograma. O asterisco marca Q parcial, sem alguma métrica. O SonarCloud não separa a "
+        "cobertura por nível de teste."
+    )
+
+    colunas = st.columns(2)
+    for coluna, campo, titulo, eixo, faixa_y in (
+        (colunas[0], "q", "Índice Q por release", "Q (0 a 1)", [0, 1.1]),
+        (colunas[1], "cobertura", "Cobertura de testes por release", "Cobertura (%)", [0, 110]),
+    ):
+        fig = go.Figure()
+        for (repo, dados), cor in zip(qualidade_por_repo.items(),
+                                      (THEME_COLORS["primary"], THEME_COLORS["accent"])):
+            fig.add_trace(go.Scatter(
+                x=[d["release"] for d in dados], y=[d[campo] for d in dados], name=repo,
+                mode="lines+markers", line=dict(color=cor, width=3), marker=dict(size=9),
+                hovertemplate="<b>%{x}</b><br>" + repo + ": %{y:.2f}<extra></extra>"
+            ))
+        referencia = next((d for d in qualidade_por_repo.values() if d), [])
+        fig.add_trace(go.Scatter(
+            x=[d["release"] for d in referencia],
+            y=[FAIXA_ADEQUADA if campo == "q" else d["meta_cobertura"] for d in referencia],
+            name="Meta", mode="lines", line=dict(color="#94A3B8", width=2, dash="dash")
+        ))
+        fig.update_layout(get_plotly_layout(titulo, height=340, y_title=eixo))
+        fig.update_layout(yaxis=dict(range=faixa_y))
+        with coluna:
+            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+
+
+def render_semestre_tab(sprints: list, dados: dict, is_mock: bool, modo: str = MODO_PADRAO):
+    """Aba do DA-R3: planejado × realizado do semestre em custo, tempo, escopo e qualidade."""
+    st.markdown("### Planejado × Realizado do Semestre (R1 a R3)")
+    st.caption("Custo, tempo, escopo e qualidade da R1 à R3, com os dados da última coleta.")
+    if is_mock:
+        st.info(
+            "Sem `zenhub_analytics.json`, esta aba não compara nada: um desvio calculado sobre dados de "
+            "exemplo seria lido como resultado real."
+        )
+        return
+
+    releases = [r for r in RELEASES if r["id"] in RELEASES_DO_SEMESTRE]
+    hoje = agora_brasilia().date()
+    outro = MODO_ENTREGUES if modo == MODO_ACEITAS else MODO_ACEITAS
+    evm = compute_release_evm(sprints, releases, hoje, modo)
+    lista = semestre.historias(sprints)
+    custo = semestre.custo(evm["releases"])
+    outro_total = semestre.custo(compute_release_evm(sprints, releases, hoje, outro)["releases"])["total"]
+    escopo = semestre.escopo(evm["releases"], lista)
+
+    _render_semestre_custo(custo, evm["curva"], outro_total, modo, escopo)
+    _render_desvios(dados["desvios"], "custo")
+    st.markdown("---")
+    _render_semestre_tempo(
+        semestre.datas_das_releases(dados["publicacoes"], lista, hoje),
+        semestre.datas_das_sprints(sprints, lista, hoje),
+    )
+    _render_desvios(dados["desvios"], "tempo")
+    st.markdown("---")
+    _render_semestre_escopo(escopo)
+    _render_desvios(dados["desvios"], "escopo")
+    st.markdown("---")
+    _render_semestre_qualidade(dados["qualidade"])
+    _render_desvios(dados["desvios"], "qualidade")
+
+
 def render_theory_tab():
     """Memória de cálculo e critérios formais."""
     st.markdown("### Fundamentação Teórica e Critérios Acadêmicos")
@@ -1680,7 +1865,8 @@ def main():
     evm_results = compute_release_evm(sprints=sprints_all, releases=RELEASES, modo=modo)
     comparacao_evm = comparar_modos(sprints_all, RELEASES)
 
-    tab_evm, tab_riscos, tab_processo, tab_qualidade, tab_qrapids, tab_teoria = st.tabs([
+    tab_semestre, tab_evm, tab_riscos, tab_processo, tab_qualidade, tab_qrapids, tab_teoria = st.tabs([
+        "Planejado × Realizado",
         "Agile EVM e Velocity",
         "Gestão de Riscos",
         "Processo e CI/CD",
@@ -1688,6 +1874,9 @@ def main():
         "Q-Rapids e R1 × R2",
         "Memória de Cálculo"
     ])
+
+    with tab_semestre:
+        render_semestre_tab(sprints_all, get_semestre_data(), is_sprints_mock, modo)
 
     with tab_evm:
         render_evm_tab(evm_results, sprints_data, is_sprints_mock, modo, comparacao_evm)

@@ -398,3 +398,108 @@ def tabela_detalhe(release: Dict[str, Any]) -> List[Dict[str, str]]:
         rotulo, tipo = _DETALHE.get(metrica, (metrica, "inteiro"))
         linhas.append({"Medida": rotulo, "Valor": _formatar_detalhe(tipo, valor)})
     return linhas
+
+
+# ---------------------------------------------------------------------------
+# Planejado × realizado do semestre (DA-R3)
+# ---------------------------------------------------------------------------
+
+def _data_curta(valor) -> str:
+    return "-" if valor is None else valor.strftime("%d/%m/%Y")
+
+
+def tabela_custo_semestre(custo: Dict[str, Any]) -> pd.DataFrame:
+    """BAC, PV, EV, AC e índices de cada release do semestre, com a linha do acumulado."""
+    def _linha(rotulo, r):
+        return {"Release": rotulo, "BAC": _reais(r["bac"]), "PV (planejado)": _reais(r["pv"]),
+                "EV (realizado)": _reais(r["ev"]), "AC (estimado)": _reais(r["ac"]),
+                "SPI": _indice(r["spi"]), "CPI": _indice(r["cpi"])}
+
+    linhas = [_linha(r["id"], r) for r in custo["linhas"]]
+    if custo["total"]:
+        linhas.append(_linha("Semestre", custo["total"]))
+    return pd.DataFrame(linhas)
+
+
+def tabela_escopo_semestre(escopo: Dict[str, Any], medida: str) -> pd.DataFrame:
+    """
+    Planejado × aceito, em Aceitação PO e não concluído, por release. `medida` é "historias"
+    ou "pontos"; uma tabela para cada uma, para as colunas caberem na tela.
+    """
+    feminino = medida == "historias"
+
+    def _linha(rotulo, r):
+        def _valor(campo):
+            valor = r[f"{medida}_{campo}"]
+            return _inteiro(valor) if feminino else _numero(valor, 0)
+
+        return {
+            "Release": rotulo,
+            "Planejadas" if feminino else "Planejados": _valor("planejadas" if feminino else "planejados"),
+            "Aceitas" if feminino else "Aceitos": _valor("aceitas" if feminino else "aceitos"),
+            "Em Aceitação PO": _valor("em_aceitacao"),
+            "Não concluídas" if feminino else "Não concluídos": _valor(
+                "nao_concluidas" if feminino else "nao_concluidos"),
+        }
+
+    linhas = [_linha(r["release"], r) for r in escopo["linhas"]]
+    if escopo["total"]:
+        linhas.append(_linha("Semestre", escopo["total"]))
+    return pd.DataFrame(linhas)
+
+
+def tabela_datas_releases(linhas: List[Dict[str, Any]]) -> pd.DataFrame:
+    """Data planejada × publicada de cada release e a data em que o aceite ficou completo."""
+    resultado = []
+    for r in linhas:
+        if r["historias"] is None:
+            aceite = NAO_MEDIDO
+        elif r["aceite_completo"] is not None:
+            depois = r["aceite_dias_depois"]
+            quando = "no prazo" if not depois else f"{depois} dias depois"
+            aceite = f"{_data_curta(r['aceite_completo'])} ({quando})"
+        else:
+            aceite = f"{r['aceitas']} de {r['historias']} histórias aceitas"
+        resultado.append({
+            "Release": r["release"],
+            "Planejada": _data_curta(r["planejada"]),
+            "Tag no APP": r["tag"],
+            "Publicada": _data_curta(r["publicada"]),
+            "Publicação": r["situacao"],
+            "Aceite completo": aceite,
+        })
+    return pd.DataFrame(resultado)
+
+
+def tabela_datas_sprints(linhas: List[Dict[str, Any]]) -> pd.DataFrame:
+    """Período planejado de cada sprint × quando as histórias cotadas nela terminaram de ser aceitas."""
+    def _aceitas(s):
+        if s["historias"] is None:
+            return NAO_MEDIDO
+        return f"{s['aceitas']} de {s['historias']}" if s["historias"] else "-"
+
+    return pd.DataFrame([{
+        "Sprint": s["sprint"],
+        "Release": s["release"] or "-",
+        "Planejado": f"{s['inicio']:%d/%m} a {s['fim']:%d/%m}",
+        "Aceitas": _aceitas(s),
+        "Aceite completo": _data_curta(s["aceite_completo"]),
+        "Situação": s["situacao"],
+    } for s in linhas])
+
+
+def tabela_qualidade_semestre(linhas: List[Dict[str, Any]]) -> pd.DataFrame:
+    """Q e cobertura de cada repositório por release, com a meta e se foi atingida."""
+    def _atende(valor):
+        return NAO_MEDIDO if valor is None else ("Sim" if valor else "Não")
+
+    return pd.DataFrame([{
+        "Repo": r["repositorio"],
+        "Release": r["release"],
+        "Versão": r["versao"] or NAO_MEDIDO,
+        "Q": formatar_indice(r["q"], r["q_parcial"]),
+        "Q ≥ 0,80?": _atende(r["q_atende"]),
+        "Cobertura": NAO_MEDIDO if r["cobertura"] is None else f"{r['cobertura']:.1f}%",
+        "Meta": f"≥ {r['meta_cobertura']:.0f}%",
+        "Atingiu?": _atende(r["cobertura_atende"]),
+    } for r in linhas])
