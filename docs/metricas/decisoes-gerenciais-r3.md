@@ -231,6 +231,12 @@ semestre. A equipe:
 
 - Em 23/11 ([Ata 14](../atas-reunioes/Ata-14-EPS-2026-11-23-PO.md)), o modelo rodou dentro do aplicativo no tablet, em
   menos de 2 segundos, com a probabilidade de CCL, o peso de cada desenho e o mapa do que mais pesou.
+- Essa demonstração foi feita antes de o modelo entrar na `develop`. Lá, o cálculo do escore entrou pelo PR
+  [APP #157](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/157), em 28/11. A tela que mostra o
+  escore, o peso de cada desenho e o mapa ainda está no PR
+  [APP #160](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/160), aberto em 28/11. Até ele ser
+  mesclado, o APK da R3 calcula o escore, mas a tela do resultado informa que o resultado do modelo ainda não está
+  disponível.
 - O PO considerou adequado o que viu, inclusive o mapa do que influenciou o resultado ("me pareceu tudo adequado").
 - O professor disse que a mudança no preparo indica que o aplicativo vai conseguir ajudar o cliente.
 - A melhora veio do preparo, com o mesmo modelo da R2 (acurácia de 0,75).
