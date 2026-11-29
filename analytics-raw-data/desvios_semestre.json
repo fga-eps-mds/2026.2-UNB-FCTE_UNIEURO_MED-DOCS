@@ -32,12 +32,13 @@
     {
       "dimensao": "tempo",
       "desvio": "A v1.0.0 e a v2.0.0 saíram no dia planejado, mas o aceite de todas as histórias da R1 e da R2 só ficou completo semanas depois.",
-      "causa": "Uma história só é fechada depois do aceite do PO. O formulário único de aceite ficou sem resposta, o risco R06 se concretizou, e o PO começou a responder em 11/11.",
+      "causa": "Uma história só é fechada depois do aceite do PO. O formulário único de aceite ficou sem resposta até 09/11, e o risco R06 se concretizou. O PO respondeu ao formulário na noite de 10/11, e as últimas histórias da R2 (#8 e #46) foram fechadas em 15 e 16/11.",
       "fontes": [
         "Ata 08",
         "Ata 11",
         "Ata 12",
-        "Plano de Gestão de Riscos, R06"
+        "Plano de Gestão de Riscos, R06",
+        "Datas de fechamento das histórias no ZenHub"
       ]
     },
     {
