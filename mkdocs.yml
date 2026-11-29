@@ -71,6 +71,9 @@ markdown_extensions:
       permalink: true
       title: Nesta página
 
+hooks:
+  - scripts/hook_mkdocs_semestre.py
+
 extra_css:
   - stylesheets/extra.css
 
