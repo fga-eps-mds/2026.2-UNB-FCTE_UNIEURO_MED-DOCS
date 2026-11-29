@@ -1,7 +1,7 @@
 {
   "repositorio": "APP",
   "projeto_sonar": "fga-eps-mds_2026.2-UNB-FCTE_UNIEURO_MED-APP",
-  "coletado_em": "2026-11-28T09:11:19Z",
+  "coletado_em": "2026-11-29T09:11:33Z",
   "branches": {
     "main": [
       {
@@ -690,6 +690,21 @@
     ],
     "develop": [
       {
+        "chave": "AaIjY-oNjdPo4z66HhQu",
+        "arquivo": "src/db/schema.ts",
+        "regra": "typescript:S4624",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-28T04:14:40+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
         "chave": "AaIfsHa2bmbhZXKHx08Z",
         "arquivo": "src/features/home/patient-detail-screen.tsx",
         "regra": "typescript:S3776",
@@ -813,10 +828,10 @@
         "chave": "AaH6dJ8nwd069cUdKqlE",
         "arquivo": "src/db/schema.ts",
         "regra": "typescript:S4624",
-        "status": "OPEN",
-        "resolucao": null,
+        "status": "CLOSED",
+        "resolucao": "FIXED",
         "criado_em": "2026-11-20T16:35:33+0000",
-        "fechado_em": null,
+        "fechado_em": "2026-11-28T18:20:34+0000",
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",

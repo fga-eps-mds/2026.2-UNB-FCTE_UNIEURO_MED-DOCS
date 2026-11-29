@@ -1,6 +1,6 @@
 {
   "repositorio": "APP",
-  "coletado_em": "2026-11-28T09:11:19Z",
+  "coletado_em": "2026-11-29T09:11:33Z",
   "releases": [
     {
       "tag": "v0.0.1",
@@ -390,6 +390,18 @@
       "tag": "v2.1.25",
       "commit": "6e7772a0267e8ff22c20f2239e03e5e561321d7c",
       "publicada_em": "2026-11-28T02:09:06Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.26",
+      "commit": "61cef1098beae3a3cbd40b682ba09f454ad4a81f",
+      "publicada_em": "2026-11-28T16:13:48Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.27",
+      "commit": "3ceb189214f9687c3bac978fad47106b64df15d3",
+      "publicada_em": "2026-11-28T18:21:25Z",
       "branch": "develop"
     }
   ]
