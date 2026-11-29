@@ -8,6 +8,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # A coleta diária grava com o GITHUB_TOKEN, o que não dispara o "push" acima. Sem este gatilho,
+  # as páginas geradas a partir de analytics-raw-data/ ficariam com os números antigos.
+  workflow_run:
+    workflows: ["Coleta de métricas"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -47,7 +52,7 @@ jobs:
           path: ./site
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_run') && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

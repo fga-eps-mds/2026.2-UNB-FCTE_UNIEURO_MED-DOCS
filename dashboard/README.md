@@ -90,6 +90,10 @@ unidades e os limites estão em `docs/metricas/medidas-do-dashboard.md`.
 
 Sem `zenhub_analytics.json`, a aba não compara nada, para não calcular desvio sobre dado de exemplo.
 
+A página `docs/metricas/planejado-x-realizado.md` do site usa os mesmos cálculos: os trechos
+`<!-- gerado:nome -->` são preenchidos na montagem do site (`src/pagina_semestre.py` e
+`scripts/hook_mkdocs_semestre.py`), e o workflow de publicação roda de novo depois da coleta diária.
+
 ---
 
 ## Tecnologias Utilizadas
@@ -145,10 +149,12 @@ dashboard/
     ├── qualidade.py              # Q-Rapids: métricas m1 a m8, fatores, características e índice Q
     ├── processo.py               # Indicadores de processo e comparação R1 × R2
     ├── semestre.py               # Planejado × realizado do semestre (DA-R3)
+    ├── pagina_semestre.py        # Tabelas da página do planejado × realizado no site
     └── templates.py              # Utilitários de apresentação, incluindo as tabelas da aba Q-Rapids
 └── tests/
     ├── test_semestre.py          # Testes dos cálculos e das tabelas do planejado × realizado
     ├── test_aba_semestre.py      # Testes da aba Planejado × Realizado
+    ├── test_pagina_semestre.py   # Testes da página gerada para o site
     ├── test_qualidade.py         # Testes das fórmulas do Plano de Qualidade
     ├── test_processo.py          # Testes dos indicadores de processo
     ├── test_aceitacao.py         # Testes das histórias em Aceitação PO
