@@ -99,6 +99,7 @@ nav:
       - Plano de Qualidade: processo/plano_de_qualidade.md
       - Plano de Testes Funcionais: processo/testes-funcionais.md
       - Plano de Gestão de Riscos: processo/riscos.md
+      - Relatório de Encerramento: processo/relatorio-de-encerramento.md
   - Métricas:
       - Medidas do dashboard: metricas/medidas-do-dashboard.md
       - Planejado × realizado do semestre: metricas/planejado-x-realizado.md
