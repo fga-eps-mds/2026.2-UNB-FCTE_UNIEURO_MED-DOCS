@@ -196,7 +196,7 @@ Quem implementa escreve os testes do próprio código, no mesmo PR.
 | Integração | Tela, regra, repositório e SQLite real, migrações e proteção de dados. Contrato entre aplicativo e modelo | Jest com SQLite em `tests/integration/` | Quem implementa | Todo PR | Todo fluxo que grava dados tem ao menos um teste sem mock do banco |
 | Sistema | Fluxos completos do produto, da tela ao banco, e o APK funcionando sem internet | Jest em `tests/integration/*.sistema.test.tsx`. Testes de interface automatizados sobre o APK com Maestro (seção 5.1.1) | Equipe | Jest em todo PR. Maestro em cada release e sob demanda | Todos os cenários do fluxo passam |
 | Aceitação | Se a história atende aos critérios de aceitação aprovados | Formulário de aceitação | *Product Owners*, com o formulário preparado pela equipe | A cada história concluída | E1 = 1,0 |
-| Regressão | Se o que já foi aceito continua funcionando | Suíte automatizada completa | Equipe | Todo PR e cada release | Nenhuma regressão aberta |
+| Regressão | Se o que já foi aceito continua funcionando | Suíte do Jest e, na release, também o Maestro | Equipe | Jest em todo PR. Maestro em cada release | Nenhuma regressão aberta |
 
 #### 5.1.1 Testes de ponta a ponta no APK
 
@@ -294,4 +294,4 @@ v. SE-2, n. 4, p. 308-320, dez. 1976.
 |---|---|---|---|---|
 | 1.0 | 15/10/2026 | Q-Rapids como modelo de referência, métricas internas e externas com fórmulas, valores de referência e interpretação, e plano de testes por nível | [Lucas Mendonça Arruda](https://github.com/lucasarruda9) | [Vitor](https://github.com/vcpVitor) |
 | 1.1 | 24/10/2026 | Inclusão nas referências do Q-Rapids, do SQALE e de McCabe, citados no texto | [Lucas Mendonça Arruda](https://github.com/lucasarruda9) | Pendente |
-| 1.2 | 29/11/2026 | Testes de ponta a ponta automatizados sobre o APK (seção 5.1.1) e ajuste da frequência do nível de sistema na Tabela 7 | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | Pendente |
+| 1.2 | 29/11/2026 | Testes de ponta a ponta automatizados sobre o APK (seção 5.1.1) e ajuste da frequência dos níveis de sistema e de regressão na Tabela 7 | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | Pendente |
