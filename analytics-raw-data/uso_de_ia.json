@@ -1,0 +1,196 @@
+{
+  "atualizado_em": "2026-11-30",
+  "descricao": "Saídas da IA generativa registradas no semestre, com a decisão da equipe e como cada uma foi conferida. Mantido à mão pela equipe (#143); a coleta diária não altera este arquivo.",
+  "valores_de_decisao": [
+    "aceita",
+    "rejeitada",
+    "rejeitada_na_revisao",
+    "corrigida"
+  ],
+  "rastro_nos_repositorios": {
+    "APP": {
+      "commits": 404,
+      "commits_com_coautoria_ia": 1,
+      "prs": 99,
+      "prs_com_marca_ia": 1
+    },
+    "DOCS": {
+      "commits": 294,
+      "commits_com_coautoria_ia": 7,
+      "prs": 74,
+      "prs_com_marca_ia": 3
+    }
+  },
+  "saidas": [
+    {
+      "frente": "analise_r2",
+      "release": "R2",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Implementação das fórmulas m1 a m8 e da agregação do plano de qualidade",
+      "decisao": "aceita",
+      "conferencia": "Testes automatizados, alteração proposital das regras para ver os testes falharem e recálculo independente de uma versão",
+      "fonte": "docs/metricas/decisoes-gerenciais-r2.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r2",
+      "release": "R2",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Coleta dos problemas do SonarCloud por branch e da branch de cada release",
+      "decisao": "aceita",
+      "conferencia": "Branch de cada release conferida pelo histórico do git",
+      "fonte": "docs/metricas/decisoes-gerenciais-r2.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r2",
+      "release": "R2",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Afirmação de que m7 e m8 subiram da R1 para a R2 porque os problemas foram corrigidos",
+      "decisao": "rejeitada",
+      "conferencia": "A lista de arquivos mostrou os mesmos problemas abertos; os valores subiram porque o código cresceu",
+      "fonte": "docs/metricas/decisoes-gerenciais-r2.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r2",
+      "release": "R2",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Sugestão de usar os limiares do notebook de 2026.1 (85% de cobertura e 300 s por teste)",
+      "decisao": "rejeitada",
+      "conferencia": "O time manteve os limiares do próprio plano, que seguem para validação do professor",
+      "fonte": "docs/metricas/decisoes-gerenciais-r2.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r2",
+      "release": "R2",
+      "area": "decisoes",
+      "pedido": null,
+      "saida": "Afirmação de que o notebook do professor era obrigatório no DA-R2 e de que as decisões valiam 30% da nota",
+      "decisao": "rejeitada",
+      "conferencia": "Não consta no plano de ensino nem no cronograma de 2026.2; veio de documentos de times de 2026.1",
+      "fonte": "docs/metricas/decisoes-gerenciais-r2.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r2",
+      "release": "R2",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Contagem de 0 defeitos quando o arquivo de bugs ainda não tinha sido coletado",
+      "decisao": "rejeitada",
+      "conferencia": "Corrigida para \"não medida\", como manda o princípio do plano de qualidade",
+      "fonte": "docs/metricas/decisoes-gerenciais-r2.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r2",
+      "release": "R2",
+      "area": "decisoes",
+      "pedido": null,
+      "saida": "Ação original da D-R2-01 (enviar o APK e o formulário aos Product Owners)",
+      "decisao": "rejeitada",
+      "conferencia": "O time lembrou que os formulários já tinham sido enviados; a ação foi trocada pelo aceite ao vivo e pelo registro do risco",
+      "fonte": "docs/metricas/decisoes-gerenciais-r2.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r3",
+      "release": "R3",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Cálculo do EVM, de P1 a P3, do Q-Rapids e das características com o código do dashboard",
+      "decisao": "aceita",
+      "conferencia": "Os 41 pontos em Aceitação PO conferem com o quadro do ZenHub (#10, #16, #17, #58 e #59)",
+      "fonte": "docs/metricas/decisoes-gerenciais-r3.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r3",
+      "release": "R3",
+      "area": "decisoes",
+      "pedido": null,
+      "saida": "Incluir como decisão gerencial a criação do primeiro superusuário com o banco",
+      "decisao": "rejeitada",
+      "conferencia": "É uma decisão de produto do PO e não parte de um indicador do dashboard",
+      "fonte": "docs/metricas/decisoes-gerenciais-r3.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r3",
+      "release": "R3",
+      "area": "decisoes",
+      "pedido": null,
+      "saida": "Deixar de fora a troca do preparo da imagem, por ser uma decisão técnica do modelo",
+      "decisao": "rejeitada_na_revisao",
+      "conferencia": "Escrita como resposta ao R11, que está na matriz de riscos do dashboard, ela é uma decisão de gestão de riscos (D-R3-05)",
+      "fonte": "docs/metricas/decisoes-gerenciais-r3.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r3",
+      "release": "R3",
+      "area": "decisoes",
+      "pedido": null,
+      "saida": "Escrever as decisões dos testes e da IA como tarefas (\"fazer o plano\", \"corrigir a análise\")",
+      "decisao": "rejeitada_na_revisao",
+      "conferencia": "Foram reescritas como decisões de critério de qualidade e de prioridade (D-R3-02 e D-R3-03)",
+      "fonte": "docs/metricas/decisoes-gerenciais-r3.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r3",
+      "release": "R3",
+      "area": "decisoes",
+      "pedido": null,
+      "saida": "Registrar como decisão nova da R3 o \"seguir sem esperar o aceite\" (Ata 12)",
+      "decisao": "rejeitada",
+      "conferencia": "Na revisão, a equipe viu que repetia o mesmo fato da D-R2-01, o aceite de 11/11; ela foi para o resultado da D-R2-01",
+      "fonte": "docs/metricas/decisoes-gerenciais-r3.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r3",
+      "release": "R3",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Afirmação de que as evidências E3 e E5 a E9 do plano de qualidade nunca foram medidas",
+      "decisao": "corrigida",
+      "conferencia": "O release.yml do aplicativo confere as permissões do APK (E5) a cada release; só as evidências de teste de sistema ficaram sem medição",
+      "fonte": "docs/metricas/decisoes-gerenciais-r3.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r3",
+      "release": "R3",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Contagem de 16 PRs mesclados no aplicativo desde 23/11",
+      "decisao": "corrigida",
+      "conferencia": "Um deles (#158) foi mesclado numa branch de história, e não na develop; ficam 15",
+      "fonte": "docs/metricas/decisoes-gerenciais-r3.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "analise_r3",
+      "release": "R3",
+      "area": "metricas",
+      "pedido": null,
+      "saida": "Ler o EAC da R3 que o dashboard mostra (R$ 262.877,30) como previsão de custo",
+      "decisao": "rejeitada",
+      "conferencia": "O AC é estimado e o CPI repete o SPI; o EAC só mostra o tamanho do atraso no aceite",
+      "fonte": "docs/metricas/decisoes-gerenciais-r3.md#uso-critico-de-ia-na-analise"
+    },
+    {
+      "frente": "desenvolvimento",
+      "release": "R3",
+      "area": "codigo",
+      "pedido": "Qual seria o conflito? (superusuário na #118)",
+      "saida": "Mostrou que uma troca de senha desfaria a promoção e propôs regras",
+      "decisao": "corrigida",
+      "conferencia": "A equipe definiu a regra: o superusuário vence sempre, e o resto do cadastro segue a versão mais recente",
+      "fonte": "docs/metricas/uso-de-ia.md#43-desenvolvimento-do-aplicativo"
+    },
+    {
+      "frente": "desenvolvimento",
+      "release": "R3",
+      "area": "codigo",
+      "pedido": "Rode a formatação",
+      "saida": "O formatador mudou o fim de linha de 13 arquivos não editados",
+      "decisao": "rejeitada",
+      "conferencia": "O git diff mostrou conteúdo idêntico; os arquivos foram restaurados antes do commit",
+      "fonte": "docs/metricas/uso-de-ia.md#43-desenvolvimento-do-aplicativo"
+    }
+  ]
+}

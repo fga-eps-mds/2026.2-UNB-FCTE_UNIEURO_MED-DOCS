@@ -4,7 +4,7 @@ import glob
 import statistics
 from datetime import datetime
 from typing import Dict, List, Any, Tuple, Optional
-from . import aceitacao, caracteristicas, processo, qualidade, semestre
+from . import aceitacao, caracteristicas, processo, qualidade, semestre, uso_de_ia
 from .config import MODO_PADRAO, RAW_DATA_DIR, RELEASES
 
 
@@ -369,6 +369,21 @@ def get_semestre_data(pasta: str = RAW_DATA_DIR) -> Dict[str, Any]:
             for repo in ("APP", "IA")
         },
         "desvios": [d for d in lista if isinstance(d, dict)] if isinstance(lista, list) else [],
+    }
+
+
+def get_uso_de_ia_data(pasta: str = RAW_DATA_DIR) -> Dict[str, Any]:
+    """
+    Retrospectiva do uso de IA (#143): as saídas registradas pela equipe em `uso_de_ia.json` e o
+    rastro da IA nos repositórios. Sem o arquivo, as listas voltam vazias e nada é inventado.
+    """
+    dados = load_json_file(os.path.join(pasta, "uso_de_ia.json"))
+    if not isinstance(dados, dict):
+        dados = {}
+    return {
+        "atualizado_em": dados.get("atualizado_em"),
+        "saidas": uso_de_ia.validas(dados.get("saidas")),
+        "rastro": uso_de_ia.rastro(dados.get("rastro_nos_repositorios")),
     }
 
 
