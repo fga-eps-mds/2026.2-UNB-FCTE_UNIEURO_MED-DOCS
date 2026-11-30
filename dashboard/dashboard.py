@@ -35,6 +35,7 @@ from src.data_layer import (
     get_sonar_metrics_data,
     get_qrapids_data,
     get_semestre_data,
+    get_uso_de_ia_data,
     get_latest_collection_timestamp
 )
 from src.metrics import (
@@ -46,6 +47,7 @@ from src.metrics import (
     tabela_historico_riscos,
 )
 from src import semestre
+from src import uso_de_ia
 from src.processo import INDICADORES
 from src.qualidade import BRASILIA, FAIXA_ADEQUADA, FAIXA_ATENCAO, METRICAS, QUEDA_RELEVANTE, faixa
 from src.templates import (
@@ -1886,6 +1888,112 @@ def render_semestre_tab(sprints: list, dados: dict, is_mock: bool, modo: str = M
     _render_desvios(dados["desvios"], "qualidade")
 
 
+_COR_DA_DECISAO = {
+    "aceita": THEME_COLORS["secondary"],
+    "rejeitada": THEME_COLORS["danger"],
+    "rejeitada_na_revisao": THEME_COLORS["warning"],
+    "corrigida": THEME_COLORS["accent"],
+}
+
+_TODAS = "Todas"
+
+
+def _escolha(rotulo: str, rotulos: dict, presentes: set, chave: str):
+    """Seletor de um filtro da aba; devolve a chave escolhida, ou None para todas."""
+    opcoes = [k for k in rotulos if k in presentes]
+    escolha = st.selectbox(rotulo, [_TODAS] + [rotulos[k] for k in opcoes], key=chave)
+    return next((k for k in opcoes if rotulos[k] == escolha), None)
+
+
+def render_uso_de_ia_tab(dados: dict):
+    """Aba do DA-R3 (#143): retrospectiva crítica das saídas da IA generativa no semestre."""
+    st.markdown("### Retrospectiva do Uso de IA (DA-R3)")
+    atualizado = dados.get("atualizado_em") or "data não registrada"
+    st.caption(
+        "Saídas da IA generativa registradas pela equipe, com a decisão tomada e como cada uma foi "
+        f"conferida. Fonte: `analytics-raw-data/uso_de_ia.json`, atualizado em {atualizado}."
+    )
+    saidas = dados.get("saidas") or []
+    if not saidas:
+        st.info("A equipe ainda não registrou as saídas da IA em `uso_de_ia.json`.")
+        return
+
+    contagem = uso_de_ia.contar_por_decisao(saidas)
+    colunas = st.columns(len(contagem) + 1)
+    with colunas[0]:
+        rejeicao = uso_de_ia.taxa_de_rejeicao(contagem)
+        render_kpi(
+            "Saídas registradas", str(len(saidas)),
+            f"{rejeicao * 100:.0f}% não aceitas como vieram", THEME_COLORS["primary"],
+            "Saídas rejeitadas, rejeitadas na revisão ou corrigidas, sobre o total registrado.",
+        )
+    for coluna, (decisao, n) in zip(colunas[1:], contagem.items()):
+        with coluna:
+            render_kpi(uso_de_ia.ROTULOS_DECISAO[decisao], str(n), "saídas", _COR_DA_DECISAO[decisao])
+
+    por_frente = uso_de_ia.contar_por_frente(saidas)
+    nomes = [uso_de_ia.ROTULOS_FRENTE.get(f, f) for f in por_frente]
+    fig = go.Figure()
+    for decisao, rotulo in uso_de_ia.ROTULOS_DECISAO.items():
+        fig.add_trace(go.Bar(
+            name=rotulo, x=nomes, y=[c[decisao] for c in por_frente.values()],
+            marker_color=_COR_DA_DECISAO[decisao],
+        ))
+    fig.update_layout(**get_plotly_layout("Decisão sobre as saídas da IA, por frente de uso", y_title="Saídas"))
+    fig.update_layout(barmode="stack")
+    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+
+    st.markdown("#### Saídas e como foram conferidas")
+    filtro_frente, filtro_area, filtro_decisao = st.columns(3)
+    with filtro_frente:
+        frente = _escolha("Frente", uso_de_ia.ROTULOS_FRENTE, {s.get("frente") for s in saidas}, "ia_frente")
+    with filtro_area:
+        area = _escolha("Área", uso_de_ia.ROTULOS_AREA, {s.get("area") for s in saidas}, "ia_area")
+    with filtro_decisao:
+        decisao = _escolha("Decisão", uso_de_ia.ROTULOS_DECISAO, set(contagem), "ia_decisao")
+
+    filtradas = uso_de_ia.filtrar(saidas, frente, area, decisao)
+    if not filtradas:
+        st.info("Nenhuma saída registrada com esses filtros.")
+    for s in filtradas:
+        cabecalho = " · ".join([
+            s.get("release") or "sem release",
+            uso_de_ia.ROTULOS_FRENTE.get(s.get("frente"), s.get("frente") or "sem frente"),
+            uso_de_ia.ROTULOS_AREA.get(s.get("area"), s.get("area") or "sem área"),
+            uso_de_ia.ROTULOS_DECISAO[s["decisao"]],
+        ])
+        pedido = f"\"{s['pedido']}\"" if s.get("pedido") else "não registrado"
+        texto = (
+            f"**{cabecalho}**\n\n**Pedido:** {pedido}\n\n**Saída da IA:** {s['saida']}\n\n"
+            f"**Como foi conferida:** {s.get('conferencia') or 'não registrado'}"
+        )
+        with st.container(border=True):
+            # O cifrão do Streamlit abre uma fórmula; o `\\$` imprime o "R$".
+            st.markdown(texto.replace("$", "\\$"))
+            st.caption(f"Fonte: {s.get('fonte') or 'sem fonte registrada'}")
+
+    st.markdown("#### Rastro da IA nos repositórios")
+    linhas = dados.get("rastro") or []
+    if not linhas:
+        st.info("A contagem de commits e PRs com a marca da IA não foi registrada.")
+        return
+
+    def _fracao(marcados, total, parte):
+        if parte is None:
+            return "não medido"
+        return f"{marcados} de {total} ({parte * 100:.1f}%)"
+
+    st.dataframe(pd.DataFrame([{
+        "Repositório": l["repo"],
+        "Commits com coautoria da IA": _fracao(l["commits_ia"], l["commits"], l["parte_commits"]),
+        "PRs com a marca da IA": _fracao(l["prs_ia"], l["prs"], l["parte_prs"]),
+    } for l in linhas]), hide_index=True, use_container_width=True)
+    st.info(
+        "O rastro formal subestima o uso: as marcas de coautoria e de \"Generated with Claude Code\" "
+        "costumam ser apagadas ao commitar. O uso real aparece nas saídas registradas acima."
+    )
+
+
 def render_theory_tab():
     """Memória de cálculo e critérios formais."""
     st.markdown("### Fundamentação Teórica e Critérios Acadêmicos")
@@ -1952,7 +2060,8 @@ def main():
     # O canvas conta sempre só as histórias aceitas, como o Agile EVM; o modo da barra lateral não o muda.
     qrapids_aceitas = qrapids_data if modo == MODO_ACEITAS else get_qrapids_data(modo=MODO_ACEITAS)
 
-    tab_canvas, tab_semestre, tab_evm, tab_riscos, tab_processo, tab_qualidade, tab_qrapids, tab_teoria = st.tabs([
+    (tab_canvas, tab_semestre, tab_evm, tab_riscos, tab_processo, tab_qualidade, tab_qrapids, tab_uso_de_ia,
+     tab_teoria) = st.tabs([
         "Canvas Analytics",
         "Planejado × Realizado",
         "Agile EVM e Velocity",
@@ -1960,6 +2069,7 @@ def main():
         "Processo e CI/CD",
         "Qualidade de Produto",
         "Q-Rapids e R1 × R2",
+        "Uso de IA",
         "Memória de Cálculo"
     ])
 
@@ -1984,6 +2094,9 @@ def main():
 
     with tab_qrapids:
         render_qrapids_tab(qrapids_data, modo)
+
+    with tab_uso_de_ia:
+        render_uso_de_ia_tab(get_uso_de_ia_data())
 
     with tab_teoria:
         render_theory_tab()
