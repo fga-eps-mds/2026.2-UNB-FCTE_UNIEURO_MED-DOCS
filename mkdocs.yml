@@ -79,6 +79,8 @@ extra_css:
 
 nav:
   - Início: index.md
+  - Manual do Usuário:
+      - Instalação do aplicativo: produto/manual-instalacao.md
   - Visão do Produto:
       - Síntese: produto/visao.md
       - Arquitetura: produto/arquitetura.md
