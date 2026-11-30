@@ -88,14 +88,21 @@ repetindo as seções 2 a 4. **Os dados continuam**: contas, pacientes e exames 
 A versão nova precisa ser **mais recente** que a instalada. Se você tentar instalar uma
 versão mais antiga, o Android não deixa.
 
-!!! warning "Quando é preciso desinstalar antes"
-    Em casos raros, a equipe avisa que uma versão precisa ser instalada do zero. Isso
-    acontece quando muda a assinatura do aplicativo, e o Android mostra a mensagem
-    **"Aplicativo não instalado"** mesmo com uma versão mais recente.
+!!! warning "Quem tem a v2.0.0 ou uma versão anterior precisa desinstalar antes"
+    A partir da v2.1.0, o aplicativo passou a ser assinado com outra chave. O Android não
+    instala uma assinatura diferente por cima da antiga: com a **v2.0.0 ou uma versão
+    anterior** no tablet, ele mostra **"Aplicativo não instalado"**, mesmo com uma versão
+    mais recente. Nesse caso, é preciso desinstalar o MNEMA e instalar a versão nova do zero.
+    Daí em diante, as próximas versões instalam por cima normalmente.
 
     **Desinstalar apaga todos os dados do MNEMA no tablet**: contas, pacientes, exames e
     resultados. O tablet não guarda cópia de segurança desses dados. Antes de desinstalar,
     fale com o responsável pela pesquisa e exporte os exames em XML.
+
+!!! danger "O XML não volta para o aplicativo"
+    O arquivo XML serve para guardar e analisar os exames **fora do tablet**. Ele **não pode
+    ser importado de volta** no MNEMA: depois de desinstalar, os exames exportados não
+    reaparecem no aplicativo.
 
 ## 6. Primeiro acesso
 
@@ -135,6 +142,15 @@ Enquanto a senha provisória não for trocada, o aplicativo não libera nenhuma 
     sincronização entre tablets. Assim, todos ficam com o mesmo administrador. Sincronize
     **depois** de o coordenador trocar a senha provisória.
 
+    A opção **Sincronizar tablets** só aparece **depois de entrar** no aplicativo. Por isso,
+    nos outros tablets, **crie antes uma conta de médico** (veja a seção seguinte) e entre
+    com ela para sincronizar.
+
+    Se a conta for da **mesma pessoa** que já tem conta no primeiro tablet, use **os mesmos
+    dados**: o mesmo **CPF**, o mesmo **CRM com a UF** e o mesmo **e-mail**. É assim que a
+    sincronização reconhece que as duas contas são de uma pessoa só. Com dados diferentes, a
+    conta do outro tablet não é juntada e fica de fora da troca.
+
 ### Criar a conta do médico
 
 1. Abra o MNEMA. A primeira tela é a de entrada.
@@ -160,7 +176,8 @@ cálculo demorado de propósito.
 ## 7. Recomendações de uso
 
 - **Os dados ficam só no tablet.** Nada é enviado para fora automaticamente.
-- **A exportação em XML** dos exames é feita pelo médico, quando ele pedir, pelo próprio aplicativo.
+- **A exportação em XML** dos exames é feita pelo médico, quando ele pedir, pelo próprio
+  aplicativo. O XML não pode ser importado de volta no MNEMA.
 - **O paciente nunca vê o escore.** Ao fim do teste, o paciente devolve o tablet, e o médico
   confirma com os **quatro primeiros dígitos do CPF** dele para ver o resultado.
 - **O resultado é apoio à decisão e não é diagnóstico.**
@@ -172,7 +189,8 @@ cálculo demorado de propósito.
 
 | O que aparece | O que fazer |
 |---|---|
-| **"Aplicativo não instalado"** | Confira se o arquivo é de uma versão **mais recente** que a instalada. Se for, veja o aviso da seção 5 e fale com a equipe antes de desinstalar |
+| **"Aplicativo não instalado"** | Confira se o arquivo é de uma versão **mais recente** que a instalada. Se for, e o tablet tiver a **v2.0.0 ou uma versão anterior**, a assinatura mudou: veja o aviso da seção 5 e fale com a equipe antes de desinstalar |
+| A opção **Sincronizar tablets** não aparece | Ela só aparece depois de entrar. Crie uma conta de médico no tablet e entre com ela (veja "Vários tablets", na seção 6) |
 | **"Não é possível abrir o arquivo"** | O download pode não ter terminado. Baixe o arquivo de novo |
 | O Android não deixa instalar | Ligue a chave **Autorizar permissão** (ou **Permitir desta fonte**), na seção 4, passo 4 |
 | A instalação é bloqueada mesmo com a permissão | Nos tablets Samsung, o **Bloqueador automático** impede instalar apps de fora da loja. Desligue-o em **Configurações → Segurança e privacidade → Bloqueador automático**, instale e ligue de novo |
@@ -188,3 +206,4 @@ Se o problema continuar, fale com a equipe do projeto e informe a mensagem que a
 | Versão | Descrição | Autor(es) | Data | Revisor(es) | Data de Revisão |
 |---|---|---|---|---|---|
 | 1.0 | Criação da página contendo o manual | [Henrique Galdino Couto](https://github.com/hgaldino05) | 29/11/2026 | [Gabriel Lopes](https://github.com/brzgab) | 29/11/2026 |
+| 1.1 | Aviso da assinatura nova para quem tem a v2.0.0 ou anterior, o XML que não volta para o aplicativo e a conta de médico nos outros tablets antes da sincronização | [Henrique Galdino Couto](https://github.com/hgaldino05) | 30/11/2026 | [Artur Mendonça](https://github.com/ArtyMend07) | |
