@@ -1,9 +1,1353 @@
 {
   "repositorio": "APP",
   "projeto_sonar": "fga-eps-mds_2026.2-UNB-FCTE_UNIEURO_MED-APP",
-  "coletado_em": "2026-11-29T09:11:33Z",
+  "coletado_em": "2026-11-30T09:17:01Z",
   "branches": {
     "main": [
+      {
+        "chave": "AaIq8DOO-ZUqpb_yQ7jR",
+        "arquivo": "src/features/auth/session.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T01:25:13+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DN1-ZUqpb_yQ7jQ",
+        "arquivo": "src/features/auth/trocar-senha-provisoria-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T00:30:23+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DQu-ZUqpb_yQ7jq",
+        "arquivo": "src/features/superusuario/configurar-administrador-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T00:30:23+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRf-ZUqpb_yQ7jx",
+        "arquivo": "src/features/sincronizacao/sync-controls.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T00:23:13+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSO-ZUqpb_yQ7kA",
+        "arquivo": "src/features/sincronizacao/sync-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T00:23:13+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSZ-ZUqpb_yQ7kB",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T22:12:43+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSZ-ZUqpb_yQ7kG",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T22:12:43+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kS",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S6582",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kV",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kW",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kX",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kd",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S7755",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7ke",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S7755",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j1",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j2",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j8",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7755",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRV-ZUqpb_yQ7jv",
+        "arquivo": "src/features/exportacao/xml-exportacao.ts",
+        "regra": "typescript:S7778",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:34:54+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DUO-ZUqpb_yQ7ki",
+        "arquivo": "src/db/schema.ts",
+        "regra": "typescript:S4624",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-28T04:14:40+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DQ4-ZUqpb_yQ7jr",
+        "arquivo": "src/features/superusuario/novo-superusuario-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-28T01:24:39+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DQk-ZUqpb_yQ7jp",
+        "arquivo": "src/features/superusuario/tabela-contas.tsx",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-28T01:04:20+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPm-ZUqpb_yQ7jb",
+        "arquivo": "src/features/home/patient-detail-screen.tsx",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-28T00:01:01+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DP6-ZUqpb_yQ7jj",
+        "arquivo": "src/features/resultado/mapa-do-desenho.ts",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DP6-ZUqpb_yQ7jk",
+        "arquivo": "src/features/resultado/mapa-do-desenho.ts",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DP6-ZUqpb_yQ7jl",
+        "arquivo": "src/features/resultado/mapa-do-desenho.ts",
+        "regra": "typescript:S1940",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DQI-ZUqpb_yQ7jm",
+        "arquivo": "src/features/resultado/mapa-sobre-o-desenho.tsx",
+        "regra": "typescript:S6479",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DQW-ZUqpb_yQ7jn",
+        "arquivo": "src/features/resultado/resultado-screen.tsx",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DS4-ZUqpb_yQ7kM",
+        "arquivo": "src/features/inferencia/analise.ts",
+        "regra": "typescript:S7718",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T18:12:44+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTB-ZUqpb_yQ7kN",
+        "arquivo": "src/features/inferencia/modelo-onnx.ts",
+        "regra": "typescript:S7718",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T18:12:44+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPm-ZUqpb_yQ7jc",
+        "arquivo": "src/features/home/patient-detail-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T01:24:07+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPm-ZUqpb_yQ7jf",
+        "arquivo": "src/features/home/patient-detail-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T01:24:07+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTf-ZUqpb_yQ7kQ",
+        "arquivo": "src/db/marking-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-26T23:00:01+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTf-ZUqpb_yQ7kR",
+        "arquivo": "src/db/marking-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-26T23:00:01+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DM0-ZUqpb_yQ7jN",
+        "arquivo": "src/features/auth/recovery-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-22T15:05:51+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DM0-ZUqpb_yQ7jO",
+        "arquivo": "src/features/auth/recovery-screen.tsx",
+        "regra": "typescript:S6479",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-22T15:05:51+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DM0-ZUqpb_yQ7jP",
+        "arquivo": "src/features/auth/recovery-screen.tsx",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-22T15:05:51+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPm-ZUqpb_yQ7jg",
+        "arquivo": "src/features/home/patient-detail-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-21T17:35:08+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPm-ZUqpb_yQ7jh",
+        "arquivo": "src/features/home/patient-detail-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-21T17:35:08+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPQ-ZUqpb_yQ7jV",
+        "arquivo": "src/features/home/home-screen.tsx",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-21T14:29:21+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DO2-ZUqpb_yQ7jT",
+        "arquivo": "src/features/avaliacao/cpf-ja-cadastrado-dialog.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-20T19:46:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPQ-ZUqpb_yQ7jZ",
+        "arquivo": "src/features/home/home-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-19T02:13:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTW-ZUqpb_yQ7kP",
+        "arquivo": "src/db/attendance-repository.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-19T02:13:25+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSw-ZUqpb_yQ7kL",
+        "arquivo": "src/features/sincronizacao/nearby-session.ts",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-18T00:06:28+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DUq-ZUqpb_yQ7kj",
+        "arquivo": "tests/unit/features/sincronizacao/nearby-session.test.ts",
+        "regra": "typescript:S5906",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-18T00:06:28+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTJ-ZUqpb_yQ7kO",
+        "arquivo": "src/features/inferencia/preparo-desenho.ts",
+        "regra": "typescript:S7786",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-17T19:27:52+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DOf-ZUqpb_yQ7jS",
+        "arquivo": "src/features/auth/feedback-message.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-16T22:29:57+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DR8-ZUqpb_yQ7j-",
+        "arquivo": "src/features/sincronizacao/failure-message.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-16T22:29:57+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSw-ZUqpb_yQ7kK",
+        "arquivo": "src/features/sincronizacao/nearby-session.ts",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-16T22:29:57+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPQ-ZUqpb_yQ7jX",
+        "arquivo": "src/features/home/home-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-15T19:29:45+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPQ-ZUqpb_yQ7jY",
+        "arquivo": "src/features/home/home-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-15T19:29:45+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPa-ZUqpb_yQ7ja",
+        "arquivo": "src/features/home/patients.ts",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-15T19:29:45+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPQ-ZUqpb_yQ7jW",
+        "arquivo": "src/features/home/home-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-15T19:08:16+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DQW-ZUqpb_yQ7jo",
+        "arquivo": "src/features/resultado/resultado-screen.tsx",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-15T18:42:09+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPx-ZUqpb_yQ7ji",
+        "arquivo": "src/features/resultado/resultado.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-15T18:42:09+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSF-ZUqpb_yQ7j_",
+        "arquivo": "src/features/sincronizacao/sync-service.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:45:09+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kT",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:43:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kU",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:43:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7ka",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:43:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kb",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:43:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j6",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:34:37+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j7",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7755",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:34:37+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPD-ZUqpb_yQ7jU",
+        "arquivo": "src/features/home/exam-status-chip.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T16:28:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPm-ZUqpb_yQ7jd",
+        "arquivo": "src/features/home/patient-detail-screen.tsx",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T01:10:26+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DPm-ZUqpb_yQ7je",
+        "arquivo": "src/features/home/patient-detail-screen.tsx",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T01:10:26+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DUA-ZUqpb_yQ7kg",
+        "arquivo": "src/db/base64.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DUA-ZUqpb_yQ7kh",
+        "arquivo": "src/db/base64.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kY",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kc",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j0",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j3",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j4",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7j5",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DT4-ZUqpb_yQ7kf",
+        "arquivo": "src/db/hlc.ts",
+        "regra": "typescript:S7780",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DTw-ZUqpb_yQ7kZ",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSZ-ZUqpb_yQ7kC",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSZ-ZUqpb_yQ7kD",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSZ-ZUqpb_yQ7kE",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSZ-ZUqpb_yQ7kF",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DR1-ZUqpb_yQ7j9",
+        "arquivo": "src/features/sincronizacao/nearby-protocol.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSw-ZUqpb_yQ7kJ",
+        "arquivo": "src/features/sincronizacao/nearby-session.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSj-ZUqpb_yQ7kH",
+        "arquivo": "src/features/sincronizacao/nearby-sync-card.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DSj-ZUqpb_yQ7kI",
+        "arquivo": "src/features/sincronizacao/nearby-sync-card.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRf-ZUqpb_yQ7jw",
+        "arquivo": "src/features/sincronizacao/sync-controls.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7jy",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S8786",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRr-ZUqpb_yQ7jz",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DVJ-ZUqpb_yQ7kk",
+        "arquivo": "tests/integration/sincronizacao-nearby.integration.test.ts",
+        "regra": "typescript:S5906",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRM-ZUqpb_yQ7js",
+        "arquivo": "src/features/exportacao/salvar-arquivo.ts",
+        "regra": "typescript:S7718",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:22:07+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRV-ZUqpb_yQ7jt",
+        "arquivo": "src/features/exportacao/xml-exportacao.ts",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:22:07+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIq8DRV-ZUqpb_yQ7ju",
+        "arquivo": "src/features/exportacao/xml-exportacao.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:22:07+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
       {
         "chave": "AaHDUopsYdsfagslXeE0",
         "arquivo": "src/app/_layout.tsx",
@@ -192,10 +1536,10 @@
         "chave": "AaE4Owjrs708TekgG4to",
         "arquivo": "src/features/home/home-screen.tsx",
         "regra": "typescript:S6759",
-        "status": "OPEN",
-        "resolucao": null,
+        "status": "CLOSED",
+        "resolucao": "FIXED",
         "criado_em": "2026-10-12T16:51:49+0000",
-        "fechado_em": null,
+        "fechado_em": "2026-11-30T05:30:43+0000",
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",
@@ -294,25 +1638,6 @@
         ]
       },
       {
-        "chave": "AaE4OwkDs708TekgG4tq",
-        "arquivo": "src/db/cpf-protection.ts",
-        "regra": "typescript:S7758",
-        "status": "CLOSED",
-        "resolucao": "FIXED",
-        "criado_em": "2026-10-08T19:46:23+0000",
-        "fechado_em": "2026-10-26T05:09:30+0000",
-        "impactos": [
-          {
-            "qualidade": "MAINTAINABILITY",
-            "severidade": "LOW"
-          },
-          {
-            "qualidade": "RELIABILITY",
-            "severidade": "LOW"
-          }
-        ]
-      },
-      {
         "chave": "AaE4Owk2s708TekgG4tt",
         "arquivo": "src/db/database.ts",
         "regra": "typescript:S9382",
@@ -328,28 +1653,13 @@
         ]
       },
       {
-        "chave": "AaE4OwX4s708TekgG4tc",
-        "arquivo": "src/features/auth/registration.ts",
-        "regra": "typescript:S3776",
-        "status": "CLOSED",
-        "resolucao": "FIXED",
-        "criado_em": "2026-10-08T02:15:50+0000",
-        "fechado_em": "2026-10-26T05:09:30+0000",
-        "impactos": [
-          {
-            "qualidade": "MAINTAINABILITY",
-            "severidade": "HIGH"
-          }
-        ]
-      },
-      {
         "chave": "AaE4OwgOs708TekgG4te",
         "arquivo": "src/features/auth/feedback-message.tsx",
         "regra": "typescript:S6759",
-        "status": "OPEN",
-        "resolucao": null,
+        "status": "CLOSED",
+        "resolucao": "FIXED",
         "criado_em": "2026-10-08T02:15:40+0000",
-        "fechado_em": null,
+        "fechado_em": "2026-11-30T05:30:43+0000",
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",
@@ -418,28 +1728,13 @@
         ]
       },
       {
-        "chave": "AaE4Owjrs708TekgG4tm",
+        "chave": "AaE4Owjrs708TekgG4tn",
         "arquivo": "src/features/home/home-screen.tsx",
         "regra": "typescript:S6759",
         "status": "CLOSED",
         "resolucao": "FIXED",
         "criado_em": "2026-10-05T15:45:40+0000",
-        "fechado_em": "2026-10-26T05:09:30+0000",
-        "impactos": [
-          {
-            "qualidade": "MAINTAINABILITY",
-            "severidade": "LOW"
-          }
-        ]
-      },
-      {
-        "chave": "AaE4Owjrs708TekgG4tn",
-        "arquivo": "src/features/home/home-screen.tsx",
-        "regra": "typescript:S6759",
-        "status": "OPEN",
-        "resolucao": null,
-        "criado_em": "2026-10-05T15:45:40+0000",
-        "fechado_em": null,
+        "fechado_em": "2026-11-30T05:30:43+0000",
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",
@@ -481,40 +1776,10 @@
         "chave": "AaE4OwaAs708TekgG4td",
         "arquivo": "src/features/auth/session.tsx",
         "regra": "typescript:S6759",
-        "status": "OPEN",
-        "resolucao": null,
+        "status": "CLOSED",
+        "resolucao": "FIXED",
         "criado_em": "2026-10-05T15:43:45+0000",
-        "fechado_em": null,
-        "impactos": [
-          {
-            "qualidade": "MAINTAINABILITY",
-            "severidade": "LOW"
-          }
-        ]
-      },
-      {
-        "chave": "AaDmUBDXs4mYgcx9-wvC",
-        "arquivo": "src/features/auth/registration.ts",
-        "regra": "typescript:S3776",
-        "status": "CLOSED",
-        "resolucao": "FIXED",
-        "criado_em": "2026-09-28T01:21:21+0000",
-        "fechado_em": "2026-10-14T02:25:16+0000",
-        "impactos": [
-          {
-            "qualidade": "MAINTAINABILITY",
-            "severidade": "HIGH"
-          }
-        ]
-      },
-      {
-        "chave": "AaDmUBGks4mYgcx9-wvJ",
-        "arquivo": "src/features/auth/login-screen.tsx",
-        "regra": "typescript:S1128",
-        "status": "CLOSED",
-        "resolucao": "FIXED",
-        "criado_em": "2026-09-27T05:30:58+0000",
-        "fechado_em": "2026-10-14T02:25:16+0000",
+        "fechado_em": "2026-11-30T05:30:43+0000",
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",
@@ -564,21 +1829,6 @@
           {
             "qualidade": "MAINTAINABILITY",
             "severidade": "LOW"
-          }
-        ]
-      },
-      {
-        "chave": "AaDmUBDXs4mYgcx9-wvA",
-        "arquivo": "src/features/auth/registration.ts",
-        "regra": "typescript:S8786",
-        "status": "CLOSED",
-        "resolucao": "FIXED",
-        "criado_em": "2026-09-26T19:35:24+0000",
-        "fechado_em": "2026-10-26T05:09:30+0000",
-        "impactos": [
-          {
-            "qualidade": "RELIABILITY",
-            "severidade": "MEDIUM"
           }
         ]
       },
@@ -690,12 +1940,297 @@
     ],
     "develop": [
       {
+        "chave": "AaIqFjn13dePIV2HvWLR",
+        "arquivo": "src/features/auth/session.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T01:25:13+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqFjnr3dePIV2HvWLQ",
+        "arquivo": "src/features/auth/trocar-senha-provisoria-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T00:30:23+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqFjpA3dePIV2HvWLS",
+        "arquivo": "src/features/superusuario/configurar-administrador-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T00:30:23+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zXjdPo4z66enLB",
+        "arquivo": "src/features/sincronizacao/sync-controls.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T00:23:13+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb50ljdPo4z66enLQ",
+        "arquivo": "src/features/sincronizacao/sync-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-30T00:23:13+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb500jdPo4z66enLR",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T22:12:43+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb500jdPo4z66enLW",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T22:12:43+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLd",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S6582",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLg",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLh",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLi",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLo",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S7755",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLp",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S7755",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLF",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLG",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLM",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7755",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:49:27+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIounjAtvPKcP0jxFvi",
+        "arquivo": "src/features/exportacao/xml-exportacao.ts",
+        "regra": "typescript:S7778",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-29T15:34:54+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
         "chave": "AaIjY-oNjdPo4z66HhQu",
         "arquivo": "src/db/schema.ts",
         "regra": "typescript:S4624",
         "status": "OPEN",
         "resolucao": null,
         "criado_em": "2026-11-28T04:14:40+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIoklSmhqSjRnipaXZV",
+        "arquivo": "src/features/superusuario/novo-superusuario-screen.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-28T01:24:39+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIoklUXhqSjRnipaXZW",
+        "arquivo": "src/features/superusuario/tabela-contas.tsx",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-28T01:04:20+0000",
         "fechado_em": null,
         "impactos": [
           {
@@ -716,6 +2251,81 @@
           {
             "qualidade": "MAINTAINABILITY",
             "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIn-EC1PmBH1FYnXcRs",
+        "arquivo": "src/features/resultado/mapa-do-desenho.ts",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIn-EC1PmBH1FYnXcRt",
+        "arquivo": "src/features/resultado/mapa-do-desenho.ts",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIn-EC1PmBH1FYnXcRu",
+        "arquivo": "src/features/resultado/mapa-do-desenho.ts",
+        "regra": "typescript:S1940",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIn-ECXPmBH1FYnXcRq",
+        "arquivo": "src/features/resultado/mapa-sobre-o-desenho.tsx",
+        "regra": "typescript:S6479",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIn-ECnPmBH1FYnXcRr",
+        "arquivo": "src/features/resultado/resultado-screen.tsx",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-27T19:52:49+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
           }
         ]
       },
@@ -825,6 +2435,21 @@
         ]
       },
       {
+        "chave": "AaIn14_aSNLRTlR8lQLh",
+        "arquivo": "src/features/avaliacao/cpf-ja-cadastrado-dialog.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-20T19:46:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
         "chave": "AaH6dJ8nwd069cUdKqlE",
         "arquivo": "src/db/schema.ts",
         "regra": "typescript:S4624",
@@ -879,11 +2504,41 @@
         "fechado_em": null,
         "impactos": [
           {
-            "qualidade": "MAINTAINABILITY",
+            "qualidade": "RELIABILITY",
             "severidade": "LOW"
           },
           {
-            "qualidade": "RELIABILITY",
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb51VjdPo4z66enLc",
+        "arquivo": "src/features/sincronizacao/nearby-session.ts",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-18T00:06:28+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb521jdPo4z66enLs",
+        "arquivo": "tests/unit/features/sincronizacao/nearby-session.test.ts",
+        "regra": "typescript:S5906",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-18T00:06:28+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
             "severidade": "LOW"
           }
         ]
@@ -900,6 +2555,51 @@
           {
             "qualidade": "MAINTAINABILITY",
             "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5wzjdPo4z66enK_",
+        "arquivo": "src/features/auth/feedback-message.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-16T22:29:57+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb50JjdPo4z66enLO",
+        "arquivo": "src/features/sincronizacao/failure-message.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-16T22:29:57+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb51VjdPo4z66enLb",
+        "arquivo": "src/features/sincronizacao/nearby-session.ts",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-16T22:29:57+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
           }
         ]
       },
@@ -988,11 +2688,131 @@
         "fechado_em": null,
         "impactos": [
           {
-            "qualidade": "MAINTAINABILITY",
+            "qualidade": "RELIABILITY",
             "severidade": "LOW"
           },
           {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb51DjdPo4z66enLY",
+        "arquivo": "src/features/sincronizacao/nearby-sync-card.tsx",
+        "regra": "typescript:S6439",
+        "status": "CLOSED",
+        "resolucao": "FIXED",
+        "criado_em": "2026-11-14T23:45:09+0000",
+        "fechado_em": "2026-11-30T05:17:57+0000",
+        "impactos": [
+          {
             "qualidade": "RELIABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb50XjdPo4z66enLP",
+        "arquivo": "src/features/sincronizacao/sync-service.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:45:09+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLe",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:43:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLf",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:43:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLl",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:43:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLm",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S3358",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:43:59+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLK",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S3776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:34:37+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "HIGH"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLL",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7755",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-14T23:34:37+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
             "severidade": "LOW"
           }
         ]
@@ -1103,6 +2923,333 @@
         ]
       },
       {
+        "chave": "AaIqb52RjdPo4z66enLq",
+        "arquivo": "src/db/base64.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb52RjdPo4z66enLr",
+        "arquivo": "src/db/base64.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLj",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLn",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLE",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLH",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLI",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLJ",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-13T14:00:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb512jdPo4z66enLk",
+        "arquivo": "src/db/sync-repository.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb500jdPo4z66enLS",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb500jdPo4z66enLT",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb500jdPo4z66enLU",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb500jdPo4z66enLV",
+        "arquivo": "src/features/sincronizacao/apply-package.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5z6jdPo4z66enLN",
+        "arquivo": "src/features/sincronizacao/nearby-protocol.ts",
+        "regra": "typescript:S7758",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "LOW"
+          },
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb51VjdPo4z66enLa",
+        "arquivo": "src/features/sincronizacao/nearby-session.ts",
+        "regra": "typescript:S9382",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb51DjdPo4z66enLX",
+        "arquivo": "src/features/sincronizacao/nearby-sync-card.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb51DjdPo4z66enLZ",
+        "arquivo": "src/features/sincronizacao/nearby-sync-card.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zXjdPo4z66enLA",
+        "arquivo": "src/features/sincronizacao/sync-controls.tsx",
+        "regra": "typescript:S6759",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLC",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S8786",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "RELIABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb5zpjdPo4z66enLD",
+        "arquivo": "src/features/sincronizacao/sync-package.ts",
+        "regra": "typescript:S7776",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "MEDIUM"
+          }
+        ]
+      },
+      {
+        "chave": "AaIqb53YjdPo4z66enLt",
+        "arquivo": "tests/integration/sincronizacao-nearby.integration.test.ts",
+        "regra": "typescript:S5906",
+        "status": "OPEN",
+        "resolucao": null,
+        "criado_em": "2026-11-12T20:38:04+0000",
+        "fechado_em": null,
+        "impactos": [
+          {
+            "qualidade": "MAINTAINABILITY",
+            "severidade": "LOW"
+          }
+        ]
+      },
+      {
         "chave": "AaIF-JHAwEz4wE4bpdVk",
         "arquivo": "src/features/exportacao/salvar-arquivo.ts",
         "regra": "typescript:S7718",
@@ -1142,11 +3289,11 @@
         "fechado_em": null,
         "impactos": [
           {
-            "qualidade": "MAINTAINABILITY",
+            "qualidade": "RELIABILITY",
             "severidade": "LOW"
           },
           {
-            "qualidade": "RELIABILITY",
+            "qualidade": "MAINTAINABILITY",
             "severidade": "LOW"
           }
         ]
@@ -1155,10 +3302,10 @@
         "chave": "AaIF-JImwEz4wE4bpdVn",
         "arquivo": "src/features/exportacao/xml-exportacao.ts",
         "regra": "typescript:S7778",
-        "status": "OPEN",
-        "resolucao": null,
+        "status": "CLOSED",
+        "resolucao": "FIXED",
         "criado_em": "2026-11-12T20:22:07+0000",
-        "fechado_em": null,
+        "fechado_em": "2026-11-29T19:13:14+0000",
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",
@@ -1170,10 +3317,10 @@
         "chave": "AaHRNqXLlWvbtFlIehHA",
         "arquivo": "src/db/hlc.ts",
         "regra": "typescript:S7780",
-        "status": "CLOSED",
-        "resolucao": "FIXED",
+        "status": "OPEN",
+        "resolucao": null,
         "criado_em": "2026-11-12T19:19:27+0000",
-        "fechado_em": "2026-11-12T20:54:41+0000",
+        "fechado_em": null,
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",
@@ -1266,11 +3413,11 @@
         "fechado_em": "2026-11-12T20:54:41+0000",
         "impactos": [
           {
-            "qualidade": "MAINTAINABILITY",
+            "qualidade": "RELIABILITY",
             "severidade": "LOW"
           },
           {
-            "qualidade": "RELIABILITY",
+            "qualidade": "MAINTAINABILITY",
             "severidade": "LOW"
           }
         ]
@@ -1450,11 +3597,11 @@
         "fechado_em": null,
         "impactos": [
           {
-            "qualidade": "MAINTAINABILITY",
+            "qualidade": "RELIABILITY",
             "severidade": "LOW"
           },
           {
-            "qualidade": "RELIABILITY",
+            "qualidade": "MAINTAINABILITY",
             "severidade": "LOW"
           }
         ]
@@ -1748,10 +3895,10 @@
         "chave": "AaEwnI7kWzuM77vMHy9V",
         "arquivo": "src/features/auth/feedback-message.tsx",
         "regra": "typescript:S6759",
-        "status": "OPEN",
-        "resolucao": null,
+        "status": "CLOSED",
+        "resolucao": "FIXED",
         "criado_em": "2026-10-08T02:15:40+0000",
-        "fechado_em": null,
+        "fechado_em": "2026-11-30T03:10:23+0000",
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",
@@ -1868,10 +4015,10 @@
         "chave": "AaExGUb2izS8zDEb7bi5",
         "arquivo": "src/features/auth/session.tsx",
         "regra": "typescript:S6759",
-        "status": "OPEN",
-        "resolucao": null,
+        "status": "CLOSED",
+        "resolucao": "FIXED",
         "criado_em": "2026-10-05T15:43:45+0000",
-        "fechado_em": null,
+        "fechado_em": "2026-11-30T01:32:48+0000",
         "impactos": [
           {
             "qualidade": "MAINTAINABILITY",

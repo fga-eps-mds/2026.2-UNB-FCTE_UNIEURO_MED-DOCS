@@ -1,6 +1,6 @@
 {
   "repositorio": "IA",
-  "coletado_em": "2026-11-29T09:12:00Z",
+  "coletado_em": "2026-11-30T09:17:33Z",
   "releases": [
     {
       "tag": "v0.0.1",
@@ -73,6 +73,24 @@
       "commit": "develop",
       "publicada_em": "2026-11-28T01:41:29Z",
       "branch": "develop"
+    },
+    {
+      "tag": "v2.1.2",
+      "commit": "878d9da6e0121bd506d6ab15887589dc60af0e9f",
+      "publicada_em": "2026-11-30T03:30:50Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.3",
+      "commit": "ee2dd7ce626025f9d6af3ffbc65338013d849657",
+      "publicada_em": "2026-11-30T03:50:13Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v3.0.0",
+      "commit": "c50fc6777b02f49af35b43c46b9eb47d8d94e804",
+      "publicada_em": "2026-11-30T05:36:49Z",
+      "branch": "main"
     }
   ]
 }

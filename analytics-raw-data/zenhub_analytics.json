@@ -1,6 +1,6 @@
 {
   "workspace": "Mnema",
-  "coletado_em": "2026-11-29T09:12:08Z",
+  "coletado_em": "2026-11-30T09:17:43Z",
   "colunas_coletadas": true,
   "colunas_fonte": "issue",
   "sprints_velocity": {
@@ -553,8 +553,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTgxMzA5Ng",
           "numero": 81,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T00:19:35Z",
           "coluna": "In Progress"
         },
         {
@@ -878,8 +878,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTgxMzA5Ng",
           "numero": 81,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T00:19:35Z",
           "coluna": "In Progress"
         },
         {
@@ -1283,8 +1283,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTgxMzA5Ng",
           "numero": 81,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T00:19:35Z",
           "coluna": "In Progress"
         },
         {
@@ -1530,7 +1530,7 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3Mg",
@@ -1538,7 +1538,7 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3NA",
@@ -1546,7 +1546,7 @@
           "estimativa": 13.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3Ng",
@@ -1554,7 +1554,7 @@
           "estimativa": 5.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Sprint Backlog"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3OA",
@@ -1594,7 +1594,7 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Review/QA"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMDUzODMwOQ",
@@ -1618,14 +1618,14 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Review/QA"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTgxMzA5Ng",
           "numero": 81,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T00:19:35Z",
           "coluna": "In Progress"
         },
         {
@@ -1650,7 +1650,7 @@
           "estimativa": 13.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTkxNzE5Ng",
@@ -1658,7 +1658,7 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Review/QA"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMjA3NjI5Ng",
@@ -1786,7 +1786,7 @@
           "estimativa": null,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNDQ5MDYyMA",
@@ -1794,7 +1794,7 @@
           "estimativa": 13.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNTAyMTY3MQ",
@@ -1864,9 +1864,9 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNTUwNTE0OA",
           "numero": 145,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
-          "coluna": "In Progress"
+          "fechada": true,
+          "fechada_em": "2026-11-30T00:59:23Z",
+          "coluna": "Review/QA"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNTU1NzM5Ng",
@@ -1893,9 +1893,9 @@
       "start_at": "2026-11-23T03:59:00Z",
       "end_at": "2026-12-07T02:59:00Z",
       "total_points": 138.0,
-      "issues_total": 50,
-      "issues_closed": 11,
-      "issues_sem_estimativa": 34,
+      "issues_total": 52,
+      "issues_closed": 21,
+      "issues_sem_estimativa": 36,
       "issues": [
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NjU5Mg",
@@ -1943,7 +1943,7 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3Mg",
@@ -1951,7 +1951,7 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3NA",
@@ -1959,7 +1959,7 @@
           "estimativa": 13.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3Ng",
@@ -1967,7 +1967,7 @@
           "estimativa": 5.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Sprint Backlog"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3OA",
@@ -1999,7 +1999,7 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Review/QA"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMDUzODQ1Ng",
@@ -2015,14 +2015,14 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Review/QA"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTgxMzA5Ng",
           "numero": 81,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T00:19:35Z",
           "coluna": "In Progress"
         },
         {
@@ -2039,7 +2039,7 @@
           "estimativa": 13.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTkxNzE5Ng",
@@ -2047,7 +2047,7 @@
           "estimativa": 8.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Review/QA"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMjA3NjI5Ng",
@@ -2119,7 +2119,7 @@
           "estimativa": null,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNDQ5MDYyMA",
@@ -2127,7 +2127,7 @@
           "estimativa": 13.0,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "In Progress"
+          "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNTAyMTY3MQ",
@@ -2181,9 +2181,9 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNTUwNTE0OA",
           "numero": 145,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
-          "coluna": "In Progress"
+          "fechada": true,
+          "fechada_em": "2026-11-30T00:59:23Z",
+          "coluna": "Review/QA"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNTU1NzM5Ng",
@@ -2229,16 +2229,16 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjExODE2OQ",
           "numero": 160,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-29T15:38:41Z",
           "coluna": "Review/QA"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjEzMzU0Mw",
           "numero": 162,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-29T19:36:01Z",
           "coluna": "Review/QA"
         },
         {
@@ -2255,30 +2255,30 @@
           "estimativa": null,
           "fechada": false,
           "fechada_em": null,
-          "coluna": "Sprint Backlog"
+          "coluna": "Review/QA"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjEzMzU4NQ",
           "numero": 139,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
-          "coluna": "Sprint Backlog"
+          "fechada": true,
+          "fechada_em": "2026-11-30T05:31:23Z",
+          "coluna": "In Progress"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjEzMzU4Ng",
           "numero": 140,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-29T22:23:44Z",
           "coluna": "Sprint Backlog"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjEzMzU4Nw",
           "numero": 141,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T00:14:29Z",
           "coluna": "In Progress"
         },
         {
@@ -2293,8 +2293,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjEzMzU4OQ",
           "numero": 143,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T05:05:25Z",
+          "coluna": "Sprint Backlog"
+        },
+        {
+          "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjE1MDIwOA",
+          "numero": 150,
+          "estimativa": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T05:31:22Z",
+          "coluna": "In Progress"
+        },
+        {
+          "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjE1MDg4OQ",
+          "numero": 151,
+          "estimativa": null,
+          "fechada": true,
+          "fechada_em": "2026-11-30T05:05:23Z",
           "coluna": "Sprint Backlog"
         }
       ]

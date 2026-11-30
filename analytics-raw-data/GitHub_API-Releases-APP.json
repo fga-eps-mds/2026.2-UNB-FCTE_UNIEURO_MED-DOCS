@@ -1,6 +1,6 @@
 {
   "repositorio": "APP",
-  "coletado_em": "2026-11-29T09:11:33Z",
+  "coletado_em": "2026-11-30T09:17:01Z",
   "releases": [
     {
       "tag": "v0.0.1",
@@ -403,6 +403,78 @@
       "commit": "3ceb189214f9687c3bac978fad47106b64df15d3",
       "publicada_em": "2026-11-28T18:21:25Z",
       "branch": "develop"
+    },
+    {
+      "tag": "v2.1.28",
+      "commit": "145973b5a3853a6290609d3123b8f291adb2fe15",
+      "publicada_em": "2026-11-29T15:06:16Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.29",
+      "commit": "d420a16ca8f8f28727d5207faaf4d9d9e203a6e0",
+      "publicada_em": "2026-11-29T15:41:56Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.30",
+      "commit": "0f1672f12539d6ccb4818f0fa035b9d4b052e671",
+      "publicada_em": "2026-11-29T18:30:17Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.31",
+      "commit": "5972a7f8ec27cbc6760bf923b1e50eea37803584",
+      "publicada_em": "2026-11-29T19:14:17Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.32",
+      "commit": "0c74e0e2bbf24e8f65dd3aab634772cca6e4b405",
+      "publicada_em": "2026-11-29T19:40:01Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.33",
+      "commit": "73e87204e4fbbc8cea5f1cb6b871eeb1cbe6b865",
+      "publicada_em": "2026-11-29T21:09:56Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.34",
+      "commit": "e3f785d2bba707a1d7f50bc066bb521a56aab7d6",
+      "publicada_em": "2026-11-30T00:58:16Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.35",
+      "commit": "2de7dcde0c636c4b509d963a9d7d0c8e135647c3",
+      "publicada_em": "2026-11-30T01:02:41Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.36",
+      "commit": "6770132c9a69d28797c89ce6a9c19672696f9686",
+      "publicada_em": "2026-11-30T01:34:14Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.37",
+      "commit": "ced74f76a0354772e85ae212bb8d20bcb8e788e6",
+      "publicada_em": "2026-11-30T03:11:52Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v2.1.38",
+      "commit": "80cbd5a9f8a5ce6b2034561af78d8184ee2fe4c9",
+      "publicada_em": "2026-11-30T05:19:20Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v3.0.0",
+      "commit": "4a41fd885cda478c8e1f545dcc07542829087bed",
+      "publicada_em": "2026-11-30T05:32:10Z",
+      "branch": "main"
     }
   ]
 }
