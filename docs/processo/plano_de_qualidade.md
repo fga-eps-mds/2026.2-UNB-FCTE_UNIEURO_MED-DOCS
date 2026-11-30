@@ -194,9 +194,39 @@ Quem implementa escreve os testes do próprio código, no mesmo PR.
 |---|---|---|---|---|---|
 | Unitário | Regras de negócio, validações, repositórios e telas, de forma isolada | Jest e Testing Library em `tests/unit/` no APP. `pytest` no IA | Quem implementa | Localmente e em todo PR | Todos passam e o piso de cobertura é respeitado |
 | Integração | Tela, regra, repositório e SQLite real, migrações e proteção de dados. Contrato entre aplicativo e modelo | Jest com SQLite em `tests/integration/` | Quem implementa | Todo PR | Todo fluxo que grava dados tem ao menos um teste sem mock do banco |
-| Sistema | Fluxos completos do produto, da tela ao banco, e o APK funcionando sem internet | Jest em `tests/integration/*.sistema.test.tsx`. Testes de interface automatizados sobre o APK, por exemplo com Maestro | Equipe | Todo PR e cada release | Todos os cenários do fluxo passam |
+| Sistema | Fluxos completos do produto, da tela ao banco, e o APK funcionando sem internet | Jest em `tests/integration/*.sistema.test.tsx`. Testes de interface automatizados sobre o APK com Maestro (seção 5.1.1) | Equipe | Jest em todo PR. Maestro em cada release e sob demanda | Todos os cenários do fluxo passam |
 | Aceitação | Se a história atende aos critérios de aceitação aprovados | Formulário de aceitação | *Product Owners*, com o formulário preparado pela equipe | A cada história concluída | E1 = 1,0 |
-| Regressão | Se o que já foi aceito continua funcionando | Suíte automatizada completa | Equipe | Todo PR e cada release | Nenhuma regressão aberta |
+| Regressão | Se o que já foi aceito continua funcionando | Suíte do Jest e, na release, também o Maestro | Equipe | Jest em todo PR. Maestro em cada release | Nenhuma regressão aberta |
+
+#### 5.1.1 Testes de ponta a ponta no APK
+
+Os testes de interface sobre o APK usam o [Maestro](https://docs.maestro.dev/) e ficam
+na pasta [`.maestro/`](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/tree/develop/aplicativo/projeto-unieuro/.maestro) do
+MED-APP, cujo README explica a instalação e a execução. Usam apenas dados fictícios e
+apagam os dados do aplicativo, por isso só rodam em aparelho ou emulador de teste.
+
+São quatro fluxos:
+
+- **Principal:** cadastro e login do profissional, novo exame, termo de consentimento,
+  as três tarefas, a tela final sem escore, a confirmação pelo profissional, a análise
+  do modelo e o resultado.
+- **Desistência e retomada:** o paciente desiste na segunda tarefa, e o exame é retomado
+  e concluído.
+- **Recusa do termo:** o exame é cancelado antes de qualquer desenho.
+- **Responsável legal:** o CPF do responsável não pode ser o do paciente, e com outro CPF
+  válido o exame começa.
+
+Os fluxos rodam em dois lugares:
+
+- **Emulador de tablet no GitHub Actions**, pelo workflow "Testes de ponta a ponta" do
+  MED-APP, no Pull Request para a `main` e sob demanda. O APK de teste é gerado com o
+  perfil de entrega, sem a permissão de internet, mas para o processador do emulador e
+  com a chave de debug.
+- **Tablet**, manualmente, antes de cada release.
+
+O critério de saída é a aprovação dos quatro fluxos no emulador e no tablet. O emulador
+não substitui o tablet: não avalia a caneta, o desempenho do aparelho nem o APK que será
+entregue.
 
 ### 5.2 Teste de aceitação
 
@@ -264,3 +294,4 @@ v. SE-2, n. 4, p. 308-320, dez. 1976.
 |---|---|---|---|---|
 | 1.0 | 15/10/2026 | Q-Rapids como modelo de referência, métricas internas e externas com fórmulas, valores de referência e interpretação, e plano de testes por nível | [Lucas Mendonça Arruda](https://github.com/lucasarruda9) | [Vitor](https://github.com/vcpVitor) |
 | 1.1 | 24/10/2026 | Inclusão nas referências do Q-Rapids, do SQALE e de McCabe, citados no texto | [Lucas Mendonça Arruda](https://github.com/lucasarruda9) | Pendente |
+| 1.2 | 29/11/2026 | Testes de ponta a ponta automatizados sobre o APK (seção 5.1.1) e ajuste da frequência dos níveis de sistema e de regressão na Tabela 7 | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | Pendente |
