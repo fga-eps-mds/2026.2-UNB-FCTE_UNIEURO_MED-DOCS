@@ -169,4 +169,4 @@ Juntando as três tabelas, os erros se repetem em três padrões:
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
 |---|---|---|---|---|
-| 1.0 | 30/11/2026 | Retrospectiva crítica do uso de IA no projeto (#143) | <!-- autor --> | Pendente |
+| 1.0 | 30/11/2026 | Retrospectiva crítica do uso de IA no projeto (#143) | [Henrique Galdino Couto](https://github.com/hgaldino05) | [Gabriel Lopes de Amorim](https://github.com/BrzGab) |
