@@ -1,0 +1,99 @@
+{
+  "atualizado_em": "2026-11-29",
+  "desvios": [
+    {
+      "dimensao": "custo",
+      "desvio": "Contando só as histórias aceitas, o valor agregado do semestre ficou abaixo do valor planejado, e a diferença está na R3: na R1 e na R2 o EV alcançou o PV.",
+      "causa": "O EV só conta o ponto de história entregue e, nesse modo, a história só conta como entregue com o aceite formal do PO. A R3 concentra as histórias sem esse aceite.",
+      "fontes": [
+        "Ata 14",
+        "Aba Agile EVM e Velocity"
+      ]
+    },
+    {
+      "dimensao": "custo",
+      "desvio": "O custo real não foi medido: o AC repete o PV, e o CPI não informa nada além do SPI.",
+      "causa": "O projeto não tem custo real apurado, e o painel estima o AC pela linha de base de custo.",
+      "fontes": [
+        "Plano de Custos, seção 6",
+        "Decisões gerenciais da R3, limitações"
+      ]
+    },
+    {
+      "dimensao": "custo",
+      "desvio": "A linha de base de custo mudou durante o semestre, de cerca de R$ 58 mil para R$ 94.236,09.",
+      "causa": "O plano de custos passou a incluir a compra dos computadores. O valor também foi recalculado com 10 integrantes a partir da R2, depois da saída de um integrante.",
+      "fontes": [
+        "Ata 11",
+        "Plano de Custos, seção 5",
+        "Plano de Gestão de Riscos, R02"
+      ]
+    },
+    {
+      "dimensao": "tempo",
+      "desvio": "A v1.0.0 e a v2.0.0 saíram no dia planejado, mas o aceite de todas as histórias da R1 e da R2 só ficou completo semanas depois.",
+      "causa": "Uma história só é fechada depois do aceite do PO. O formulário único de aceite ficou sem resposta até 09/11, e o risco R06 se concretizou. O PO respondeu ao formulário na noite de 10/11, e as últimas histórias da R2 (#8 e #46) foram fechadas em 15 e 16/11.",
+      "fontes": [
+        "Ata 08",
+        "Ata 11",
+        "Ata 12",
+        "Plano de Gestão de Riscos, R06",
+        "Datas de fechamento das histórias no ZenHub"
+      ]
+    },
+    {
+      "dimensao": "tempo",
+      "desvio": "As sprints 4 e 5 terminaram com histórias sem aceite.",
+      "causa": "A história só é fechada com o aceite formal do PO. Além disso, parte das histórias passou da sprint em que foi estimada para a seguinte, com várias abertas ao mesmo tempo.",
+      "fontes": [
+        "Ata 14",
+        "Decisões gerenciais da R3, D-R3-04"
+      ]
+    },
+    {
+      "dimensao": "escopo",
+      "desvio": "A R3 planejou muito mais pontos que a R1 e a R2, e os pontos aceitos ficaram bem abaixo do planejado.",
+      "causa": "As histórias que completam o MVP ficaram concentradas na R3, e o compromisso por sprint ficou muito acima da velocidade medida: a Sprint 5 começou com 207 pontos. O planejamento pela capacidade, decidido na R2, não foi cumprido nas sprints 4 e 5.",
+      "fontes": [
+        "Ata 13",
+        "Decisões gerenciais da R3, D-R3-01 e D-R3-04",
+        "Roadmap do Produto"
+      ]
+    },
+    {
+      "dimensao": "escopo",
+      "desvio": "A exclusão de paciente e de exame saiu do escopo e virou marcação como teste ou material de ensino; a remoção de contas saiu da R3.",
+      "causa": "O cliente definiu que um exame finalizado não pode ser apagado, e o escopo da R3 foi fechado com o PO em 16/11.",
+      "fontes": [
+        "Ata 12",
+        "Ata 13"
+      ]
+    },
+    {
+      "dimensao": "escopo",
+      "desvio": "O painel mostra as histórias de cadastro e login (#5 e #6) como planejadas e aceitas na R1, mas o roadmap previa o aceite delas na R2.",
+      "causa": "O painel atribui a história à sprint em que ela foi estimada pela primeira vez, a Sprint 1. O cadastro e o login foram apresentados como demonstração da R1 e só foram aceitos pelo PO depois, por isso os 100% da R1 não significam aceite dentro do prazo.",
+      "fontes": [
+        "Roadmap do Produto",
+        "Ata 08",
+        "Ata 14"
+      ]
+    },
+    {
+      "dimensao": "qualidade",
+      "desvio": "Na R1, a cobertura do repositório de IA ficou em 0%, abaixo da meta de 85%.",
+      "causa": "A única versão medida até a R1, a v0.0.1, tinha só a base do repositório, sem testes.",
+      "fontes": [
+        "Qualidade do produto, resultados do MED-IA"
+      ]
+    },
+    {
+      "dimensao": "qualidade",
+      "desvio": "Da R2 para a R3, o índice Q e a cobertura do aplicativo caíram um pouco, e continuaram acima das metas.",
+      "causa": "A base de código do aplicativo mais que dobrou na R3, e o código novo trouxe problemas de manutenibilidade e confiabilidade no SonarCloud.",
+      "fontes": [
+        "Decisões gerenciais da R3, resultado das decisões da R2"
+      ]
+    }
+  ]
+}

@@ -27,7 +27,6 @@ _DASH_ROOT = os.path.dirname(_CURRENT_DIR)
 _DOCS_ROOT = os.path.dirname(_DASH_ROOT)
 
 RAW_DATA_DIR = os.path.join(_DOCS_ROOT, "analytics-raw-data")
-ANALYSIS_NOTES_DIR = os.path.join(_DASH_ROOT, "historico_analises")
 
 FUSO_BRASILIA = "America/Sao_Paulo"
 

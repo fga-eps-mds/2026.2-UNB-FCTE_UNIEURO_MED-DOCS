@@ -4,7 +4,7 @@ import glob
 import statistics
 from datetime import datetime
 from typing import Dict, List, Any, Tuple, Optional
-from . import aceitacao, caracteristicas, processo, qualidade
+from . import aceitacao, caracteristicas, processo, qualidade, semestre
 from .config import MODO_PADRAO, RAW_DATA_DIR, RELEASES
 
 
@@ -338,6 +338,38 @@ def _ou_padrao(rotulo, calcular, padrao):
     except Exception as e:
         print(f"[DATA LAYER] Falha ao calcular {rotulo}: {e}")
         return padrao
+
+
+def get_semestre_data(pasta: str = RAW_DATA_DIR) -> Dict[str, Any]:
+    """
+    Entradas do planejado × realizado que não vêm das sprints: a publicação das tags do APP, a
+    qualidade por release de APP e IA e as causas dos desvios escritas pela equipe
+    (`desvios_semestre.json`). Sem o arquivo, o campo volta vazio ou None, e nada é inventado.
+    """
+    releases_app = load_json_file(os.path.join(pasta, "GitHub_API-Releases-APP.json"))
+    publicacoes = None
+    if isinstance(releases_app, dict) and isinstance(releases_app.get("releases"), list):
+        publicacoes = {
+            r.get("tag"): r.get("publicada_em") for r in releases_app["releases"] if isinstance(r, dict)
+        }
+
+    def _qualidade(repo):
+        marcos = qualidade.por_marco(qualidade.avaliar_repositorio(repo, pasta))
+        coberturas = {
+            v["versao"]: v["base"].get("coverage") for v in qualidade.carregar_versoes(repo, pasta)
+        }
+        return semestre.qualidade_por_release(marcos, coberturas, repo) if coberturas else []
+
+    desvios = load_json_file(os.path.join(pasta, "desvios_semestre.json"))
+    lista = desvios.get("desvios") if isinstance(desvios, dict) else None
+    return {
+        "publicacoes": publicacoes,
+        "qualidade": {
+            repo: _ou_padrao(f"qualidade do semestre ({repo})", lambda r=repo: _qualidade(r), [])
+            for repo in ("APP", "IA")
+        },
+        "desvios": [d for d in lista if isinstance(d, dict)] if isinstance(lista, list) else [],
+    }
 
 
 def get_qrapids_data(pasta: str = RAW_DATA_DIR, modo: str = MODO_PADRAO) -> Dict[str, Any]:

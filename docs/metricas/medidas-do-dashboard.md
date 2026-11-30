@@ -64,6 +64,25 @@ A seção **Aceitas × entregues, lado a lado** da aba de EVM mostra os dois mod
 escopo aceito, o escopo entregue e o prazo decorrido. Se só o escopo entregue acompanha o prazo, o
 atraso nos índices vem da espera do aceite, e não do desenvolvimento.
 
+## Planejado × realizado do semestre { #planejado-x-realizado-do-semestre }
+
+A aba **Planejado × Realizado** junta a R1, a R2 e a R3, e a release final fica de fora. O cálculo
+está em `dashboard/src/semestre.py`, e a análise em
+[Planejado × realizado do semestre](planejado-x-realizado.md).
+
+**Tabela:** Medidas do planejado × realizado
+
+| Medida | Origem e fórmula | Unidade | Limitação | Para o cliente |
+|---|---|---|---|---|
+| PV, EV e AC do semestre | Soma das três releases do Agile EVM | R$ | O AC é estimado pela linha de base | "É o que devia, o que foi e o que se estima ter gasto no semestre." |
+| SPI e CPI do semestre | ΣEV ÷ ΣPV e ΣEV ÷ ΣAC | índice | A R1 tem 69% do orçamento e domina o índice; leia junto com os pontos | "Compara o valor entregue com o planejado no semestre todo." |
+| Publicação da release | Data da tag v1.0.0, v2.0.0 ou v3.0.0 no MED-APP contra a data do cronograma | data e dias | Mostra que houve versão publicada, não o que ela contém | "Diz se a versão saiu no dia combinado." |
+| Aceite completo | Dia em que a última história estimada na release ou na sprint foi fechada, contra o fim planejado | data e dias | Fica sem data enquanto houver história aberta; as datas das sprints do ZenHub são fixas | "Diz quanto tempo depois tudo foi validado." |
+| Histórias planejadas e aceitas | ZenHub: histórias com estimativa, cada uma na release da sprint em que foi estimada pela primeira vez; aceita é a fechada | histórias | Uma história fechada sem passar pela aceitação pode ter os pontos contados em outra sprint | "É quantas funcionalidades prometemos e quantas foram validadas." |
+| Q e cobertura por release | Última versão medida até a data de cada release, contra Q ≥ 0,80 e a cobertura mínima do cronograma (85% na R1 e na R2, 90% na R3) | 0 a 1 e % | O SonarCloud não separa a cobertura por nível de teste | "Diz se a qualidade atingiu a meta em cada entrega." |
+
+**Fonte:** [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc), 2026
+
 ## Processo e CI/CD
 
 **Tabela 3:** Medidas de processo
@@ -154,3 +173,4 @@ A aba de Qualidade de Produto abre com as quatro características do Plano de Qu
 | `1.2` | 16/11/2026 | O aceite tardio conta na sprint em que a história foi cotada, e não na última sprint encerrada em que aparece | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | |
 | `1.3` | 16/11/2026 | O PRP de cada release passa a contar só as histórias cotadas nela, e não as que vieram de releases anteriores | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | |
 | `1.4` | 17/11/2026 | O aceite tardio conta na sprint de origem mesmo quando o ZenHub tira a história da sprint em que ela fechou | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | |
+| `1.5` | 29/11/2026 | Medidas do planejado × realizado do semestre | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | |
