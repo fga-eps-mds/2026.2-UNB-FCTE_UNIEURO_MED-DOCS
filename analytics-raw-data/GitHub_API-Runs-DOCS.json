@@ -1,16 +1,40 @@
 {
   "repositorio": "DOCS",
-  "coletado_em": "2026-12-01T09:16:30Z",
+  "coletado_em": "2026-12-02T09:15:32Z",
   "workflow_runs": [
     {
-      "id": 46614767728,
+      "id": 46849121525,
       "name": "Coleta de métricas",
       "head_branch": "main",
       "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
+      "created_at": "2026-12-02T09:15:12Z",
+      "updated_at": "2026-12-02T09:15:16Z",
+      "run_number": 74,
+      "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-DOCS/actions/runs/46849121525"
+    },
+    {
+      "id": 46615179948,
+      "name": "Deploy to GitHub Pages",
+      "head_branch": "main",
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-01T09:18:39Z",
+      "updated_at": "2026-12-01T09:19:28Z",
+      "run_number": 256,
+      "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-DOCS/actions/runs/46615179948"
+    },
+    {
+      "id": 46614767728,
+      "name": "Coleta de métricas",
+      "head_branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-01T09:16:09Z",
-      "updated_at": "2026-12-01T09:16:13Z",
+      "updated_at": "2026-12-01T09:18:35Z",
       "run_number": 73,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-DOCS/actions/runs/46614767728"
     },
