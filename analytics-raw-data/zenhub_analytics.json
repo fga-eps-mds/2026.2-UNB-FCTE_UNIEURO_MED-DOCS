@@ -1,6 +1,6 @@
 {
   "workspace": "Mnema",
-  "coletado_em": "2026-12-04T09:13:38Z",
+  "coletado_em": "2026-12-05T09:12:15Z",
   "colunas_coletadas": true,
   "colunas_fonte": "issue",
   "sprints_velocity": {
@@ -1219,8 +1219,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg2MA",
           "numero": 10,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:34Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -1512,8 +1512,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg2MA",
           "numero": 10,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:34Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -1528,48 +1528,48 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3MQ",
           "numero": 12,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:57:40Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3Mg",
           "numero": 13,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:57:31Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3NA",
           "numero": 14,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:18:49Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3Ng",
           "numero": 15,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:54:46Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3OA",
           "numero": 16,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:41Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg4MA",
           "numero": 17,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:19:32Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -1592,8 +1592,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMDUzODIzNg",
           "numero": 22,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:57:18Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -1608,16 +1608,16 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMDUzODQ1Ng",
           "numero": 24,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:19:00Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMDU0MDM3OQ",
           "numero": 25,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:07:21Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -1640,40 +1640,40 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTkxNzE5MA",
           "numero": 47,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:48Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTkxNzE5Mw",
           "numero": 48,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:55:13Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTkxNzE5Ng",
           "numero": 49,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:07:09Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMjA3NjI5Ng",
           "numero": 58,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:19:08Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMjA3NjQ1NQ",
           "numero": 59,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:28Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -1784,16 +1784,16 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNDQ4NjU4OQ",
           "numero": 118,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:57:08Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNDQ5MDYyMA",
           "numero": 119,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:54:54Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -1887,15 +1887,15 @@
       ]
     },
     "Sprint 6": {
-      "delivered_story_points": 0.0,
+      "delivered_story_points": 138.0,
       "points_added": 0.0,
       "state": "OPEN",
       "start_at": "2026-11-23T03:59:00Z",
       "end_at": "2026-12-07T02:59:00Z",
       "total_points": 138.0,
-      "issues_total": 52,
-      "issues_closed": 24,
-      "issues_sem_estimativa": 36,
+      "issues_total": 56,
+      "issues_closed": 43,
+      "issues_sem_estimativa": 40,
       "issues": [
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NjU5Mg",
@@ -1933,56 +1933,56 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg2MA",
           "numero": 10,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:34Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3MQ",
           "numero": 12,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:57:40Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3Mg",
           "numero": 13,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:57:31Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3NA",
           "numero": 14,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:18:49Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3Ng",
           "numero": 15,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:54:46Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg3OA",
           "numero": 16,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:41Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyOTM5MDg4MA",
           "numero": 17,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:19:32Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -1997,24 +1997,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMDUzODIzNg",
           "numero": 22,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:57:18Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMDUzODQ1Ng",
           "numero": 24,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:19:00Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMDU0MDM3OQ",
           "numero": 25,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:07:21Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -2029,40 +2029,40 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTkxNzE5MA",
           "numero": 47,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:48Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTkxNzE5Mw",
           "numero": 48,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:55:13Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMTkxNzE5Ng",
           "numero": 49,
           "estimativa": 8.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:07:09Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMjA3NjI5Ng",
           "numero": 58,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:19:08Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzMjA3NjQ1NQ",
           "numero": 59,
           "estimativa": 5.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T02:20:28Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -2117,16 +2117,16 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNDQ4NjU4OQ",
           "numero": 118,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:57:08Z",
           "coluna": "Aceitação PO"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNDQ5MDYyMA",
           "numero": 119,
           "estimativa": 13.0,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:54:54Z",
           "coluna": "Aceitação PO"
         },
         {
@@ -2245,8 +2245,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjEzMzU4Mw",
           "numero": 163,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-04T17:44:55Z",
           "coluna": "Sprint Backlog"
         },
         {
@@ -2312,6 +2312,38 @@
           "fechada": true,
           "fechada_em": "2026-11-30T05:05:23Z",
           "coluna": "Sprint Backlog"
+        },
+        {
+          "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjU3MTYwNQ",
+          "numero": 152,
+          "estimativa": null,
+          "fechada": false,
+          "fechada_em": null,
+          "coluna": "In Progress"
+        },
+        {
+          "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjU3MTk1OA",
+          "numero": 175,
+          "estimativa": null,
+          "fechada": false,
+          "fechada_em": null,
+          "coluna": "In Progress"
+        },
+        {
+          "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjU3MTk4OQ",
+          "numero": 176,
+          "estimativa": null,
+          "fechada": true,
+          "fechada_em": "2026-12-05T01:49:03Z",
+          "coluna": "In Progress"
+        },
+        {
+          "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjc1NjUzNA",
+          "numero": 154,
+          "estimativa": null,
+          "fechada": false,
+          "fechada_em": null,
+          "coluna": "In Progress"
         }
       ]
     },

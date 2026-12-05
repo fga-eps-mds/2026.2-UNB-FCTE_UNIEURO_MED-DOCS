@@ -1,7 +1,31 @@
 {
   "repositorio": "APP",
-  "coletado_em": "2026-12-04T09:12:16Z",
+  "coletado_em": "2026-12-05T09:10:49Z",
   "workflow_runs": [
+    {
+      "id": 47390986295,
+      "name": "Build",
+      "head_branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T17:48:39Z",
+      "updated_at": "2026-12-04T17:53:54Z",
+      "run_number": 305,
+      "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/47390986295"
+    },
+    {
+      "id": 47390986273,
+      "name": "Export de métricas",
+      "head_branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-04T17:48:39Z",
+      "updated_at": "2026-12-04T17:55:52Z",
+      "run_number": 96,
+      "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/47390986273"
+    },
     {
       "id": 46781354097,
       "name": "Testes de ponta a ponta",
