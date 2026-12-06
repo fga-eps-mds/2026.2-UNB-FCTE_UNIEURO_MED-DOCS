@@ -15,7 +15,7 @@ O documento cobre:
 1. visão geral e contexto de uso;
 2. estilo arquitetural adotado;
 3. visão lógica, com os componentes, os pacotes do aplicativo e as funcionalidades de cada pacote;
-4. visão de processos, com o fluxo da avaliação, os estados da avaliação e a sequência da inferência;
+4. visão de processos, com o fluxo da avaliação, os estados da avaliação, a sequência da inferência, a sincronização entre tablets e a administração de contas;
 5. visão de implementação, com as tecnologias, os repositórios e o contrato com o modelo;
 6. visão de implantação, com os dispositivos e artefatos;
 7. modelagem de dados, com o MER, o DER e o esquema lógico do banco SQLite, e a integração entre o banco e o modelo de IA.
@@ -24,11 +24,13 @@ O documento cobre:
 
 As decisões registradas aqui vêm da [Visão do Produto](visao.md), da [Lean Inception](lean-inception.md), do [Sequenciador](sequenciador.md) e das atas de reunião com o *Product Owner* e o cliente, principalmente as [Atas 02](../atas-reunioes/Ata-02-EPS-2026-08-24-PO.md), [03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md), [04](../atas-reunioes/Ata-04-EPS-2026-09-11-PO.md) e [06](../atas-reunioes/Ata-06-EPS-2026-09-15-PO.md).
 
+A [Ata 12](../atas-reunioes/Ata-12-EPS-2026-11-09-PO.md) registra as decisões sobre sincronização e acesso do superusuário. As seções [5.4](#54-sincronizacao-entre-tablets), [5.5](#55-acesso-e-administracao-do-superusuario) e [8.6](#86-dados-da-sincronizacao-e-do-superusuario) descrevem a implementação da [Release 3 do MED-APP](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/172).
+
 ## 2. Visão geral
 
-O aplicativo roda em um dos dois tablets Android que a UniEuro está adquirindo para a pesquisa ([Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md)). O profissional de saúde e o paciente usam o mesmo aparelho em momentos diferentes. O profissional faz login, cadastra o paciente e entrega o tablet. O paciente, ou seu responsável legal, aceita o TCLE e faz os desenhos. Ao final, o profissional recebe o tablet de volta e consulta o resultado.
+Cada tablet Android da pesquisa roda uma instância do aplicativo com seu próprio banco local. Durante a avaliação, o profissional de saúde e o paciente usam o mesmo aparelho em momentos diferentes. O profissional faz login, cadastra o paciente e entrega o tablet. O paciente, ou seu responsável legal, aceita o TCLE e faz os desenhos. Ao final, o profissional recebe o tablet de volta e consulta o resultado.
 
-**Figura 1:** Diagrama de contexto
+**Figura 1:** Contexto de uma avaliação em um tablet
 
 ![Diagrama de contexto do aplicativo, com o profissional de saúde, o paciente, o tablet e o REDCap](../assets/imagens/arquitetura/contexto-med.svg)
 
@@ -36,13 +38,12 @@ O aplicativo roda em um dos dois tablets Android que a UniEuro está adquirindo 
 
 | Elemento | Papel |
 |---|---|
-| Profissional de saúde | Cria a própria conta, conduz a avaliação, consulta o resultado e exporta o XML. Na prática pode ser médico, enfermeiro ou auxiliar de enfermagem ([Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md)) |
+| Profissional de saúde | Cria a própria conta, conduz avaliações, consulta e exporta seus exames e pode iniciar a sincronização após o login. Na prática pode ser médico, enfermeiro ou auxiliar de enfermagem ([Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md)) |
+| Superusuário | É o perfil do responsável pela pesquisa. Consulta os exames de todos os profissionais disponíveis no tablet, exporta a coleta em XML e administra contas |
 | Paciente | Pessoa com 60 anos ou mais que aceita o TCLE e faz os desenhos. Não faz login e não vê o resultado |
 | Responsável legal | Assina o TCLE quando o paciente não pode assinar, por exemplo no caso de paciente analfabeto ([Ata 04](../atas-reunioes/Ata-04-EPS-2026-09-11-PO.md)) |
-| Aplicativo | Conduz a avaliação, guarda os dados no tablet, executa a inferência e gera o XML |
+| Aplicativo | Conduz a avaliação, guarda os dados no tablet, executa a inferência, gera o XML e sincroniza registros com outro tablet por ação de um profissional autenticado |
 | REDCap | Recebe o XML importado manualmente pela equipe de pesquisa. Não existe integração direta |
-
-Não há super usuário. O profissional recebe o tablet já configurado e cria a própria conta ([Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md)).
 
 ## 3. Estilo arquitetural
 
@@ -50,8 +51,8 @@ O aplicativo segue o estilo **monólito modular em camadas**. Esta seção expli
 
 ### 3.1 Características
 
-- **Monólito:** todo o sistema é uma única aplicação Expo, compilada em um único APK e executada em um único processo no tablet. Não há serviços separados, backend nem comunicação por rede entre partes do sistema.
-- **Modular:** o código é dividido em módulos por responsabilidade do negócio (`acesso`, `avaliacao`, `captura`, `inferencia` e `exportacao`), mais o módulo `db`, de persistência. Cada módulo expõe uma interface pública e esconde sua implementação dos demais.
+- **Monólito:** cada tablet executa uma instância da mesma aplicação Expo, distribuída em um único APK. A comunicação entre tablets ocorre por troca direta de registros, sem backend.
+- **Modular:** o código é dividido em módulos por responsabilidade do negócio, incluindo acesso, avaliação, captura, inferência, exportação, sincronização e administração de contas. O módulo `db` concentra a persistência.
 - **Em camadas:** os componentes são organizados em quatro camadas (apresentação, aplicação, domínio e processamento e infraestrutura local), e cada camada só depende das camadas abaixo dela. As telas, por exemplo, usam os módulos de `src` e não acessam o banco diretamente.
 
 O repositório de IA não é um serviço do sistema. Ele é um projeto de treino que roda fora do tablet e gera um artefato, o arquivo do modelo, que é empacotado no aplicativo. Em execução, o modelo é apenas mais um recurso local do monólito.
@@ -61,10 +62,13 @@ O repositório de IA não é um serviço do sistema. Ele é um projeto de treino
 | Módulo | Componentes | Camadas |
 |---|---|---|
 | `acesso` | Acesso e sessão | Aplicação |
+| `superusuario` | Autorização administrativa e gestão de contas | Aplicação |
+| `sincronizacao` | Preparação, validação e aplicação dos dados recebidos | Aplicação |
 | `avaliacao` | Orquestrador da avaliação, Catálogo de tarefas | Aplicação |
 | `captura` | Captura do traçado, Imagem e preparo | Domínio e processamento |
 | `inferencia` | Motor de inferência, Resultado | Domínio e processamento |
 | `exportacao` | Exportador XML | Infraestrutura local |
+| `med-nearby` | Transporte de dados entre tablets próximos | Infraestrutura local |
 | `db` | Persistência (SQLite) | Infraestrutura local |
 
 As interfaces do profissional e do paciente ficam na pasta `app` e formam a camada de apresentação. O artefato do modelo fica em `assets/modelo` e é carregado pelo módulo `inferencia`. As figuras de referência do catálogo de tarefas ficam em `assets/tarefas`.
@@ -73,7 +77,7 @@ As interfaces do profissional e do paciente ficam na pasta `app` e formam a cama
 
 | Alternativa | Motivo da escolha ou do descarte |
 |---|---|
-| Monólito modular em camadas | Adotado. Atende à execução 100% offline em um único aparelho, é simples de construir, testar e instalar por APK, e a divisão em módulos permite que a equipe trabalhe em partes diferentes com pouco conflito |
+| Monólito modular em camadas | Adotado. Cada aparelho executa o aplicativo de forma autônoma, com instalação por APK. A divisão em módulos permite desenvolver as funcionalidades e o transporte local de forma independente |
 | Cliente-servidor ou microsserviços | Descartados. Exigiriam servidor e rede, o que contraria a restrição de funcionamento offline e traria custo de infraestrutura que ninguém assumiria ([Ata 02](../atas-reunioes/Ata-02-EPS-2026-08-24-PO.md), [Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md)) |
 | API local dentro do tablet | Descartada. Não traria ganho que justificasse a complexidade ([Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md)) |
 | Monólito sem divisão em módulos | Descartado. Misturaria telas, regra da avaliação, inferência e persistência, dificultando a troca do modelo e do runtime, que ainda estão em definição |
@@ -84,7 +88,7 @@ A separação em módulos também prepara o aplicativo para mudanças previstas:
 
 A visão lógica mostra como o aplicativo está dividido em componentes e quais dependências existem entre eles. Não existe backend separado: todos os componentes rodam dentro do aplicativo Expo, no tablet. A divisão em quatro camadas mantém as interfaces separadas da regra da avaliação e isola o motor de inferência, que depende do trabalho do repositório de IA.
 
-**Figura 2:** Diagrama de componentes do aplicativo
+**Figura 2:** Componentes do fluxo de avaliação do MVP
 
 ![Arquitetura-alvo do MVP organizada em componentes lógicos](../assets/imagens/arquitetura/componentes-med-v2.svg)
 
@@ -94,7 +98,10 @@ A visão lógica mostra como o aplicativo está dividido em componentes e quais 
 |---|---|---|
 | Apresentação | Interface do profissional | Cadastro, login, dados do paciente, resultado, registro das instruções dadas e exportação |
 | Apresentação | Interface do paciente | TCLE, instrução de cada tarefa, área de desenho, botão de desistência e encerramento sem resultado |
-| Aplicação | Acesso e sessão | Autenticação local do profissional e bloqueio da área do profissional enquanto o paciente usa o tablet |
+| Apresentação | Área do superusuário e tela de sincronização | Expõem as ações administrativas e os transportes de sincronização |
+| Aplicação | Acesso e sessão | Autenticação local, identificação do perfil do profissional e bloqueio da área do profissional enquanto o paciente usa o tablet |
+| Aplicação | Administração de contas | Autoriza consulta de contas, criação de superusuário, redefinição de senha e desativação de médico |
+| Aplicação | Serviço de sincronização | Prepara e valida pacotes, aplica as regras de conciliação e resume o resultado da troca |
 | Aplicação | Orquestrador da avaliação | Controla a ordem das tarefas, os estados da avaliação e a desistência |
 | Aplicação | Catálogo de tarefas | Instruções e figuras de referência das três tarefas |
 | Domínio e processamento | Captura do traçado | Registra pontos, tempo, apagamentos e as métricas da caneta disponíveis no aparelho |
@@ -102,6 +109,7 @@ A visão lógica mostra como o aplicativo está dividido em componentes e quais 
 | Domínio e processamento | Motor de inferência | Carrega o modelo embarcado e devolve a classe prevista, a probabilidade de cada classe e um mapa de calor por desenho |
 | Domínio e processamento | Resultado | Organiza a classe, as probabilidades e os mapas de calor para a interface do profissional |
 | Infraestrutura local | Persistência (SQLite) | Leitura e gravação dos dados no banco SQLite |
+| Infraestrutura local | Transporte da sincronização | Conexão direta via Nearby Connections ou troca manual por arquivo cifrado |
 | Infraestrutura local | Artefato do modelo | Arquivo do modelo exportado do PyTorch, empacotado no aplicativo |
 | Infraestrutura local | Exportador XML | Monta o arquivo XML quando o profissional pede |
 
@@ -109,7 +117,7 @@ A visão lógica mostra como o aplicativo está dividido em componentes e quais 
 
 O diagrama de pacotes mostra como os componentes da Figura 2 estão organizados no código, camada por camada, e de quais pacotes cada um depende. As setas descem: cada camada só usa as camadas abaixo dela, e as telas chegam ao banco só pela composição de cada funcionalidade.
 
-**Figura 3:** Diagrama de pacotes
+**Figura 3:** Pacotes do MVP em 10/10/2026
 
 ![Diagrama de pacotes do MED-APP, organizado nas camadas de apresentação, aplicação, domínio e processamento e infraestrutura local, e do MED-IA, que gera o arquivo do modelo](../assets/imagens/arquitetura/diagrama-pacotes-v2.png)
 
@@ -118,21 +126,24 @@ O diagrama de pacotes mostra como os componentes da Figura 2 estão organizados 
 | Camada | Pacote | Funcionalidade | Histórias | Situação |
 |---|---|---|---|---|
 | Apresentação | `app` | Rotas das telas: login, cadastro, início e novo exame | — | Em uso |
-| Aplicação | `features/auth` | Cadastro, login e sessão do médico autenticado | APP #5, #6 | Em uso |
-| Aplicação | `features/home` | Tela inicial com os pacientes atendidos e os atalhos | APP #46, #59 | Em Pull Request |
+| Aplicação | `features/auth` | Cadastro, login, sessão com perfil e configuração inicial do administrador | APP #5, #6, #122 | Em uso |
+| Aplicação | `features/superusuario` | Área administrativa e gestão de contas | APP #49, #119 | Em uso na R3 |
+| Aplicação | `features/sincronizacao` | Troca de registros, validação de pacotes e conciliação | APP #118 | Em uso na R3 |
+| Aplicação | `features/home` | Tela inicial, consultas filtradas pelo perfil e atalhos para sincronização e administração | APP #46, #49, #59, #118, #119 | Em uso na R3 |
 | Aplicação | `features/avaliacao` | Registro do atendimento e, depois, o fluxo da avaliação | APP #7, #21 | Em Pull Request |
 | Aplicação | `features/settings` | Consulta, edição e desativação da conta | APP #5 | Em Pull Request |
 | Domínio e processamento | `features/captura` | Registro do traçado e geração da imagem de cada desenho | APP #10, #23 | Prova de conceito (APP #60) |
 | Domínio e processamento | `features/inferencia` | Execução do modelo embarcado | APP #12, #13 | Previsto |
 | Infraestrutura local | `db` | Migrações, repositórios e proteção do CPF | — | Em uso |
-| Infraestrutura local | `features/exportacao` | Montagem do XML para o REDCap | APP #22 | Previsto |
+| Infraestrutura local | `modules/med-nearby` | Ponte nativa Android para o Nearby Connections | APP #118 | Em uso na R3 |
+| Infraestrutura local | `features/exportacao` | Montagem do XML para o REDCap, com escopo conforme o perfil | APP #22, #138 | Em uso na R3 |
 | Infraestrutura local | `assets/modelo` e `assets/tarefas` | Arquivo do modelo e figuras de referência das tarefas | — | Previsto |
 
 As funcionalidades que dependem do banco seguem o mesmo padrão: a regra de negócio define o tipo do repositório de que precisa, o pacote `db` implementa esse tipo e o arquivo `composition.ts` da funcionalidade liga os dois. As telas importam só a composição, e o lint do aplicativo recusa o import direto de `@/db` nas rotas e nas telas.
 
 ### 4.2 Requisitos e restrições de arquitetura
 
-1. Todo o processamento acontece no tablet, sem servidor, API externa, Wi-Fi ou dados móveis ([Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md)).
+1. Todo o processamento acontece nos tablets, sem servidor, acesso à internet ou dados móveis. A sincronização usa Bluetooth e Wi-Fi para comunicação direta de curto alcance ou troca manual de arquivo cifrado. [Ata 12](../atas-reunioes/Ata-12-EPS-2026-11-09-PO.md), [APP PR #171](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/171).
 2. A LGPD é tratada como requisito não funcional, mesmo com o sistema offline ([Ata 02](../atas-reunioes/Ata-02-EPS-2026-08-24-PO.md)).
 3. O resultado nunca aparece nas telas do paciente.
 4. Depois que o teste começa, o paciente não pode voltar para a área do profissional ([Ata 04](../atas-reunioes/Ata-04-EPS-2026-09-11-PO.md)).
@@ -192,6 +203,32 @@ O diagrama de sequência detalha o trecho entre a confirmação do último desen
 
 **Fonte:** [Gabriel Lopes de Amorim](https://github.com/BrzGab), 2026.
 
+### 5.4 Sincronização entre tablets
+
+A tela **Sincronizar tablets** fica disponível após o login para médicos e superusuários. A confirmação usa os quatro primeiros dígitos do CPF do profissional autenticado. Cada tablet mantém os próprios registros e incorpora os dados recebidos durante uma troca iniciada pelo profissional.
+
+| Transporte | Fluxo |
+|---|---|
+| Nearby Connections | Os dois tablets descobrem um ao outro e exibem o mesmo código de conferência de quatro caracteres. Após conferir o código e confirmar o CPF em cada aparelho, os tablets trocam seus vetores de versão e enviam, nos dois sentidos, apenas os registros que faltam ao outro. Cada lote é gravado em uma transação e confirmado antes do próximo. Em caso de interrupção, os lotes gravados ficam no destino e a próxima troca envia os que faltam |
+| Arquivo cifrado | O tablet de origem exporta uma cópia dos registros sincronizáveis em pacote cifrado com AES-GCM. O profissional seleciona o arquivo no destino e informa o código de transferência de 12 caracteres gerado na origem. O destino aplica os registros em lotes. Cada operação de exportação ou importação exige a confirmação do profissional. Para trocar dados nos dois sentidos, é preciso gerar e importar um pacote em cada direção |
+
+A troca inclui contas profissionais, pacientes e avaliações `concluida`, `interrompida` e `cancelada`. Cada avaliação leva os dados associados disponíveis, como TCLE, tarefas, desenhos, traçados, desistência, resultado da inferência e histórico de marcação. Avaliações aguardando consentimento, em andamento, em processamento ou com erro de cálculo ficam no tablet de origem até alcançar um estado sincronizável.
+
+Os dois transportes usam as mesmas [regras de conciliação](#86-dados-da-sincronizacao-e-do-superusuario). O CPF circula no canal protegido do Nearby ou no pacote cifrado. O destino cifra o campo novamente e gera o índice de busca com sua própria chave. O arquivo SQLite e as chaves locais ficam em cada tablet. [APP PR #171](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/171).
+
+### 5.5 Acesso e administração do superusuário
+
+Em um tablet sem superusuário, a opção **Configurar administrador** no login permite cadastrar o primeiro responsável pela pesquisa. O aplicativo gera uma senha provisória, mostra-a uma vez e exige a troca antes de liberar a tela inicial. Para preparar outro tablet da mesma coleta, o manual orienta entrar com uma conta de médico e receber o administrador já cadastrado por sincronização. [Manual de instalação](manual-instalacao.md), [APP PR #170](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/170).
+
+O cadastro comum cria um médico. O perfil da sessão controla a visibilidade da área administrativa e seu acesso direto em `/superusuario` e `/novo-superusuario`. Os repositórios também verificam se o solicitante é um superusuário ativo antes de executar as operações administrativas, e as consultas de exames respeitam o perfil de quem está autenticado. [APP PR #129](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/129), [APP PR #131](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/131), [APP PR #164](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/164).
+
+| Perfil | Consultas e ações |
+|---|---|
+| Médico | Consulta e exporta os próprios exames |
+| Superusuário | Consulta os exames de todos os profissionais disponíveis no banco local e pode exportar a coleta inteira em XML. Na área administrativa, lista contas, redefine a senha de médicos ativos, desativa seus acessos preservando os exames e cadastra outros superusuários |
+
+O perfil de superusuário e a referência a quem o concedeu são replicados com o cadastro. O acesso dos demais profissionais continua vinculado à autoria dos exames, inclusive quando os registros vieram de outro tablet. [Ata 12](../atas-reunioes/Ata-12-EPS-2026-11-09-PO.md), [APP PR #171](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/171), [APP #138](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/138).
+
 ## 6. Visão de implementação
 
 ### 6.1 Tecnologias
@@ -201,7 +238,8 @@ A tecnologia definida a princípio pela equipe é:
 | Parte | Tecnologia | Onde roda |
 |---|---|---|
 | Aplicativo (telas e lógica) | Expo (React Native) | Tablet |
-| Banco de dados | SQLite, acessado pelo `expo-sqlite` | Tablet |
+| Banco de dados | SQLite com SQLCipher, acessado pelo `expo-sqlite` | Tablet |
+| Sincronização por proximidade | Google Nearby Connections, acessado pelo módulo Expo nativo `med-nearby` | Tablets Android próximos |
 | Modelo de IA (treino e exportação) | PyTorch, com Python | Máquina de desenvolvimento |
 | Modelo de IA (execução) | Runtime do modelo, a definir (ver [Pendências](#10-pendencias)) | Tablet |
 
@@ -211,7 +249,7 @@ Não existe backend separado. O Python é usado apenas no repositório de IA, pa
 
 | Repositório | Responsabilidade |
 |---|---|
-| `2026.2-UNB-FCTE_UNIEURO_MED-APP` | Aplicativo Expo: telas, fluxo da avaliação, captura, banco SQLite, inferência e exportação |
+| `2026.2-UNB-FCTE_UNIEURO_MED-APP` | Aplicativo Expo: telas, avaliação, captura, banco SQLite, inferência, exportação, sincronização e gestão de contas |
 | `2026.2-UNB-FCTE_UNIEURO_MED-IA` | Tratamento do dataset, treino, avaliação e exportação do modelo com Python e PyTorch |
 | `2026.2-UNB-FCTE_UNIEURO_MED-DOCS` | Documentação do produto e do processo, site MkDocs e dashboard |
 
@@ -248,6 +286,8 @@ MED-IA
 
 As rotas em `src/app` formam a camada de apresentação e só dependem dos pacotes de `src/features`. Os pacotes de negócio ficam em `src/features`, um por funcionalidade, e a persistência fica em `src/db`. O `tsconfig.json` declara o alias `@/` apontando para `src`, então os imports entre pacotes usam esse prefixo. O pacote `assets/modelo` recebe o arquivo gerado por `exportacao` no MED-IA. Essa é a única ligação entre os dois repositórios.
 
+Na R3, a rota `src/app/sincronizar.tsx` usa o serviço de `src/features/sincronizacao`, que acessa os registros por `src/db/sync-repository.ts` e delega a comunicação de proximidade ao módulo `modules/med-nearby`. As rotas `src/app/superusuario.tsx` e `src/app/novo-superusuario.tsx` usam `src/features/superusuario`, que se conecta ao repositório de profissionais para a gestão de contas.
+
 ### 6.3 Contrato entre aplicativo e modelo
 
 O modelo recebe as três imagens (relógio, cópia do cubo e teste de trilhas, as tarefas confirmadas na [Ata 09](../atas-reunioes/Ata-09-EPS-2026-10-05-PO.md)) e devolve:
@@ -266,7 +306,7 @@ O modelo não gera um escore numérico como os testes em papel. Estão em estudo
 
 ## 7. Visão de implantação
 
-Em produção existe um único nó de execução, o tablet. A máquina de desenvolvimento aparece no diagrama porque é onde o modelo é treinado e exportado antes de entrar no APK.
+Em produção, cada tablet é um nó de execução independente e guarda seu próprio banco. O diagrama mostra a instalação em um tablet, repetida nos demais. Quando dois tablets próximos são sincronizados, os APKs se comunicam diretamente. A máquina de desenvolvimento é onde o modelo é treinado e exportado antes de entrar no APK.
 
 **Figura 7:** Diagrama de implantação
 
@@ -280,8 +320,8 @@ Em produção existe um único nó de execução, o tablet. A máquina de desenv
 - O arquivo do banco é cifrado por inteiro com SQLCipher. A chave tem 256 bits, é gerada aleatoriamente no primeiro uso e fica no cofre do Android (Keystore, pelo `expo-secure-store`), fora do SQLite. Quem copiar só o arquivo do banco, por exemplo por acesso direto ao sistema de arquivos do tablet (ADB com root) ou por extração física do armazenamento, não consegue abri-lo ([APP #17](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/17)).
 - O XML precisa ser gravado em uma pasta escolhida pelo profissional. Se ficasse no armazenamento privado, não seria possível copiá-lo para o REDCap.
 - A inferência roda no tablet, sem chamadas de rede.
-- O APK de entrega não declara a permissão de internet nem as permissões sem uso que o modelo do Expo acrescenta. Só o build de desenvolvimento mantém a rede, para falar com o servidor do Expo ([APP #63](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/63)).
-- O backup automático do Android e a transferência de dados para outro aparelho ficam desligados em todos os builds, para que o banco não seja copiado para a conta Google do tablet nem para outro tablet ([APP #62](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/62)).
+- O APK de entrega bloqueia a permissão de internet. Para a troca por proximidade, o módulo nativo solicita as permissões de Bluetooth, Wi-Fi e localização exigidas pela versão do Android ao iniciar a sincronização. A conexão por proximidade requer o APK com o módulo nativo. [APP #63](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/63), [APP PR #171](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/171).
+- O backup automático e a migração de dados do Android ficam desligados. A troca de registros entre tablets usa a sincronização do aplicativo. [APP #62](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/62).
 
 ## 8. Modelagem de dados
 
@@ -295,7 +335,7 @@ Os identificadores estão sublinhados, e os atributos opcionais estão marcados 
 
 | Entidade | Atributos |
 |---|---|
-| PROFISSIONAL | <u>id_profissional</u>, nome_completo, email, crm, cpf, senha_hash |
+| PROFISSIONAL | <u>id_profissional</u>, nome_completo, email, crm, cpf, senha_hash, perfil, concessor do perfil (opcional), senha provisória, situação da conta |
 | PACIENTE | <u>id_paciente</u>, nome, cpf, numero_ficha, data_nascimento, escolaridade_anos, sexo (opcional) |
 | AVALIACAO | <u>id_avaliacao</u>, data_hora_inicio, data_hora_termino (opcional), estado, instrucoes_dadas (opcional), tarefa_interrompida (opcional) |
 | CONSENTIMENTO | <u>id_consentimento</u>, versao_tcle, aceito, assinado_por, data_hora |
@@ -311,6 +351,7 @@ Os identificadores estão sublinhados, e os atributos opcionais estão marcados 
 | Relacionamento | Entidades | Cardinalidade | Descrição |
 |---|---|---|---|
 | CONDUZ | PROFISSIONAL e AVALIACAO | 1:N | Um profissional conduz várias avaliações, e cada avaliação é conduzida por um único profissional |
+| CONCEDE PERFIL | PROFISSIONAL e PROFISSIONAL | 1:N | Um superusuário pode cadastrar outros superusuários. O administrador inicial não tem concessor |
 | PARTICIPA | PACIENTE e AVALIACAO | 1:N | Um paciente pode participar de várias avaliações, e cada avaliação é de um único paciente |
 | REGISTRA | AVALIACAO e CONSENTIMENTO | 1:1 | Cada avaliação tem no máximo um registro de consentimento. Ele não existe enquanto o TCLE está na tela |
 | POSSUI | AVALIACAO e TAREFA | 1:N | Uma avaliação tem até três tarefas. Uma avaliação interrompida pode ter menos |
@@ -326,7 +367,7 @@ Duas regras não aparecem no diagrama, porque a notação só permite cardinalid
 
 ### 8.2 Diagrama Entidade-Relacionamento (DER)
 
-**Figura 8:** Diagrama Entidade-Relacionamento
+**Figura 8:** Diagrama Entidade-Relacionamento do MVP. Os campos de perfil e sincronização da R3 estão na [seção 8.6](#86-dados-da-sincronizacao-e-do-superusuario)
 
 ![Diagrama entidade-relacionamento com as entidades profissional, paciente, avaliação, consentimento, tarefa, desenho, evento de traçado, inferência, mapa de calor e exportação, seus atributos e as cardinalidades dos relacionamentos](../assets/imagens/arquitetura/der-med.png)
 
@@ -336,7 +377,7 @@ Duas regras não aparecem no diagrama, porque a notação só permite cardinalid
 
 O esquema lógico traduz o DER nas tabelas do SQLite. Cada entidade vira uma tabela com chave primária `id`, cada relacionamento 1:N vira uma chave estrangeira na tabela do lado N, cada relacionamento 1:1 vira uma chave estrangeira com valor único, e o relacionamento N:N entre avaliação e exportação vira a tabela `exportacao_avaliacao`. Na figura, cada ligação vai da tabela referenciada para a tabela com a chave estrangeira, com a cardinalidade de cada lado. A tabela logo abaixo da figura indica quais tabelas já existem no código. As demais estão previstas.
 
-**Figura 9:** Esquema lógico do banco SQLite
+**Figura 9:** Esquema lógico do banco SQLite do MVP. A [seção 8.6](#86-dados-da-sincronizacao-e-do-superusuario) complementa o esquema com as migrações de perfil e sincronização
 
 ![Modelo lógico com as tabelas profissional, avaliacao, paciente, consentimento, exportacao, tarefa, inferencia, mapa_calor, exportacao_avaliacao, evento_tracado e desenho, com colunas, tipos, chaves primárias, chaves estrangeiras, valores únicos e a cardinalidade de cada ligação](../assets/imagens/arquitetura/esquema-logico-banco.png)
 
@@ -355,10 +396,10 @@ O esquema lógico traduz o DER nas tabelas do SQLite. Cada entidade vira uma tab
 - As versões do esquema ficam na lista `MIGRATIONS` de `src/db/schema.ts`, e a versão atual do banco fica no `PRAGMA user_version`. Uma migração publicada nunca é editada: cada mudança é um passo novo no fim da lista, porque os tablets que já criaram o banco não executam os passos anteriores de novo.
 - Datas e horários são `TEXT` no formato ISO 8601. Valores lógicos são `INTEGER`, com 0 ou 1. Imagens são `BLOB`.
 - As chaves estrangeiras são ligadas por `PRAGMA foreign_keys = ON`, e as restrições de cada coluna (formato do índice do CPF, data de nascimento, escolaridade não negativa, valores aceitos do sexo e do estado) ficam em `CHECK` no próprio banco.
-- Nenhum identificador pessoal é gravado em texto: o CPF do profissional e o do paciente passam pelo mesmo protetor (`cpfProtector`). A cifra e o índice só valem no tablet que os gerou, o que precisa ser considerado na sincronização entre tablets.
+- O CPF do profissional e o do paciente passam pelo mesmo protetor (`cpfProtector`). A cifra e o índice de busca são específicos do tablet que os gerou. Durante a importação, o tablet de destino gera ambos com sua própria chave.
 - O arquivo do banco inteiro é cifrado com SQLCipher, o que protege também o nome, a data de nascimento, os desenhos, os traçados e os resultados. A chave do banco é aleatória, não deriva de senha de pessoa e nunca é gravada no SQLite. O aplicativo confere que o SQLCipher está presente antes de aplicar a chave, para não gravar em texto claro num build sem ele (como o Expo Go). Se já existe banco e a chave sumiu do cofre, o aplicativo não cria outra: avisa que é preciso procurar o suporte, porque uma chave nova deixaria o banco ilegível de vez. Um banco gravado em texto claro, de uma versão anterior ao SQLCipher, não é migrado: o aplicativo reconhece o cabeçalho `SQLite format 3` do arquivo, não abre o banco e orienta reinstalar o aplicativo, o que apaga os dados locais. A decisão é aceitável porque o aplicativo ainda não está em uso em produção e só tem dados de teste.
 - O CPF continua cifrado também no campo, com o índice de busca, porque a busca e a recusa de CPF repetido dependem dele. A chave do banco é de cada tablet e não faz parte do que a sincronização troca.
-- O `dados/schema.sql` do MED-IA reproduzia a versão 1. As versões 2 e 3 existem só no aplicativo, que passa a ser a fonte do esquema.
+- O `dados/schema.sql` do MED-IA reproduzia a versão 1. O aplicativo é a fonte do esquema usado nos tablets.
 
 ### 8.4 Evento de traçado
 
@@ -387,6 +428,21 @@ O modelo de IA não acessa o banco por conta própria e o banco nunca sai do tab
 
 Os dados de caneta ficam em `evento_tracado` para o XML e para a pesquisa, mas não entram no modelo, porque o conjunto de dados de treino não tem dados de caneta ([Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md)).
 
+### 8.6 Dados da sincronização e do superusuário
+
+A migração 9 grava `perfil` (`medico` ou `superusuario`) e `superusuario_por` em `profissional`. A migração 14 acrescenta `senha_provisoria`. O banco armazena hashes de senha. A migração 15 acrescenta `uuid`, `versao_hlc`, `origem_id` e `origem_seq` aos registros de `profissional`, `paciente` e `avaliacao`. O `id` inteiro continua atendendo aos relacionamentos no banco local. O UUID identifica registros entre tablets, inclusive o profissional que concedeu o perfil.
+
+| Estrutura | Responsabilidade |
+|---|---|
+| `dispositivo` e `sync_contador` | Identificam os tablets e mantêm o contador e o relógio lógico híbrido (HLC) locais |
+| `sync_vetor` | Indica até qual sequência de cada origem o tablet já recebeu dados |
+| `profissional_alias` e `paciente_alias` | Associam UUIDs a um cadastro local quando registros dos dois tablets representam a mesma pessoa |
+| `sync_log` e `sync_conflito` | Registram as trocas e os conflitos sem guardar CPF, hash de senha ou dados que identifiquem o paciente |
+
+Em atualizações concorrentes conciliáveis, prevalece a versão mais recente pelo HLC, que combina tempo e contador lógico. A desativação de uma conta e a concessão do perfil de superusuário são preservadas mesmo quando a outra cópia tem uma versão mais nova. A exclusão lógica também prevalece, para que um registro removido não reapareça após a troca.
+
+Pacientes com o mesmo CPF são unificados e preservam a ficha já usada no destino. Um paciente novo recebe outra ficha se o número trazido da origem já estiver em uso. A unificação de profissionais exige correspondência de CPF e CRM com UF, sem conflito de identidade. Registros incompatíveis ficam em quarentena para análise. O conteúdo clínico de uma avaliação já finalizada é preservado na conciliação. A sincronização atualiza sua marcação e aplica exclusões lógicas. [APP PR #171](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/171).
+
 ## 9. Decisões arquiteturais
 
 | Decisão | Justificativa | Origem |
@@ -398,14 +454,16 @@ Os dados de caneta ficam em `evento_tracado` para o XML e para a pesquisa, mas n
 | CPF cifrado no campo, com índice de busca | Mantém a recusa de CPF repetido e a recuperação do CPF para a sincronização, sem deixá-lo legível no arquivo do banco | [APP #42](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/42) |
 | Paciente reconhecido pelo CPF | O *Product Owner* pediu o CPF para diferenciar homônimos, e o paciente que volta é reaproveitado em vez de cadastrado de novo | [Ata 09](../atas-reunioes/Ata-09-EPS-2026-10-05-PO.md), [APP #7](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/7) |
 | Esquema do banco mantido no aplicativo | O Expo não executa o script Python do MED-IA, e o modelo de IA não acessa o banco | [Seção 8.3](#83-esquema-logico-do-banco) |
-| Modelo treinado em PyTorch e executado no aparelho | Dispensa rede e mantém os dados no tablet | [Visão do Produto](visao.md) |
+| Modelo treinado em PyTorch e executado no aparelho | Realiza a inferência no tablet sem enviar dados a um serviço externo | [Visão do Produto](visao.md) |
 | Saída do modelo com classe, probabilidades e mapas de calor | O profissional precisa ver o desenho, o motivo da decisão e a margem de erro para confiar no resultado | [Lean Inception](lean-inception.md#4-personas) |
 | Resultado visível somente para o profissional | Não constranger o paciente | [Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md) |
 | Exportação em XML por ação do profissional | Importação no REDCap pela equipe de pesquisa | [Ata 04](../atas-reunioes/Ata-04-EPS-2026-09-11-PO.md) |
 | Salvar todas as métricas de caneta disponíveis | Os dados alimentam a pesquisa mesmo sem entrar no modelo | [Ata 04](../atas-reunioes/Ata-04-EPS-2026-09-11-PO.md) |
 | Registro automático de apagamentos e desistências | Métricas do Canvas MVP sem anotação manual. O cliente pediu que a tentativa de apagar ou recomeçar fique registrada como dado da coleta | [Ata 06](../atas-reunioes/Ata-06-EPS-2026-09-15-PO.md), [Ata 07](../atas-reunioes/Ata-07-EPS-2026-09-23-PO.md) |
-| APK de entrega sem permissão de internet | Sem a permissão, nenhuma biblioteca consegue tirar dado do tablet, mesmo por engano | [APP #63](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/63) |
-| Backup do Android e transferência entre aparelhos desligados | O backup e a transferência copiariam o banco, com dados do profissional e dos pacientes, para fora do tablet sem ação de ninguém | [APP #62](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/62) |
+| APK de entrega sem permissão de internet | Restringe o aplicativo à execução local e à comunicação de proximidade autorizada pelo profissional | [APP #63](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/63), [APP PR #171](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/171) |
+| Backup e migração de dados do Android desligados | Evita a cópia automática do banco local pelo sistema operacional | [APP #62](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/62) |
+| Sincronização direta com alternativa por arquivo cifrado | Permite compartilhar os registros da pesquisa entre tablets sem servidor, inclusive quando o Nearby estiver indisponível | [Ata 12](../atas-reunioes/Ata-12-EPS-2026-11-09-PO.md), [APP PR #171](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/pull/171) |
+| Superusuário como perfil da conta profissional | Permite ao responsável administrar contas e consultar a coleta reunida no tablet. O perfil acompanha o cadastro na sincronização | [Ata 12](../atas-reunioes/Ata-12-EPS-2026-11-09-PO.md), [APP #119](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/119) |
 | Banco inteiro cifrado com SQLCipher, com chave aleatória no Keystore do Android | O CPF cifrado no campo não protegia o nome, a data de nascimento, os desenhos nem os resultados. Cifrar o arquivo inteiro protege todos eles, e a chave fora do banco impede que a cópia do arquivo seja aberta | [APP #17](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/issues/17) |
 
 ## 10. Pendências
@@ -417,11 +475,9 @@ Os dados de caneta ficam em `evento_tracado` para o XML e para a pesquisa, mas n
 | Termo "escore" nas outras páginas | A [Visão do Produto](visao.md), a [Lean Inception](lean-inception.md) e as [Funcionalidades](funcionalidades.md) falam em escore por tarefa e escore geral. O modelo devolve classe, probabilidades e mapas de calor, então essas páginas precisam ser alinhadas |
 | Faixa de incerteza | A probabilidade de cada classe pode cumprir esse papel, como o *Product Owner* sugeriu na [Ata 03](../atas-reunioes/Ata-03-EPS-2026-08-31-PO.md). Confirmar |
 | Mapas de calor no MVP | Na [Ata 04](../atas-reunioes/Ata-04-EPS-2026-09-11-PO.md) o mapa de calor foi tratado como adicional pós-MVP. Com a saída atual do modelo, ele passa a fazer parte do resultado. Registrar essa mudança no sequenciador |
-| Esquema do XML | Definir campos, versionamento e o que precisa ser anonimizado antes de ir para o REDCap |
+| Anonimização do XML | Confirmar quais dados precisam ser anonimizados antes da importação no REDCap |
 | Recuperação de senha | Prevista nas histórias de usuário ([Ata 05](../atas-reunioes/Ata-05-EPS-2026-09-14-PO.md)), mas precisa funcionar sem e-mail ou rede |
 | Critério da APP #23 | A história diz que o traço desfeito sai "da tela e dos dados capturados". Alinhar à decisão das [Ata 06](../atas-reunioes/Ata-06-EPS-2026-09-15-PO.md) e [Ata 07](../atas-reunioes/Ata-07-EPS-2026-09-23-PO.md): o traço sai da tela, e o desfazer fica registrado |
-| Identificador entre tablets | O `id` é gerado por cada tablet e se repetiria entre eles. Se a sincronização ([DOCS #81](https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-DOCS/issues/81)) for aprovada, as tabelas precisam de um identificador único global e o `last_update` passa a resolver conflitos |
-| Número da ficha | O cliente disse que ele pode ser gerado pelo aplicativo. Se for gerado, não pode ser um contador por tablet, senão dois tablets geram o mesmo número |
 
 ## 11. Riscos e mitigações
 
@@ -431,9 +487,10 @@ Os dados de caneta ficam em `evento_tracado` para o XML e para a pesquisa, mas n
 | O runtime do modelo exigir módulo nativo, que não funciona no Expo Go | Usar *development build* do Expo desde o início do projeto |
 | Os mapas de calor dependerem de cálculo de gradiente, que o runtime do celular pode não suportar | Exportar o modelo já devolvendo os mapas como saída, e testar isso cedo |
 | O aplicativo e o modelo usarem pré-processamentos diferentes | Manter o contrato da [seção 6.3](#63-contrato-entre-aplicativo-e-modelo) versionado junto com o modelo |
-| Perda de dados se o tablet quebrar ou for perdido, ou se o aplicativo for desinstalado ou tiver os dados apagados (o arquivo do banco e a chave somem juntos) | Orientar a exportação periódica do XML e proteger o banco do aplicativo. Como o backup do Android fica desligado, o XML exportado é a única cópia fora do tablet |
+| Perda de dados se o tablet quebrar ou for perdido, ou se o aplicativo for desinstalado ou tiver os dados apagados | Sincronizar periodicamente os registros elegíveis e manter a exportação em XML para o REDCap. Avaliações ainda em andamento ficam no tablet de origem |
 | O paciente acessar dados de outros pacientes | Bloquear a área do profissional durante o teste e exigir autenticação para voltar |
-| Chave do banco ausente ou ilegível no cofre do Android (Keystore) enquanto o arquivo do banco continua no tablet, e com ela o acesso aos dados | O aplicativo nunca cria uma chave nova sobre um banco que já tem dados e orienta procurar o suporte. A única cópia fora do tablet é o XML exportado, por isso a exportação periódica continua obrigatória |
+| Chave do banco ausente ou ilegível no cofre do Android (Keystore) enquanto o arquivo do banco continua no tablet | O aplicativo preserva o banco existente e orienta procurar o suporte. As cópias disponíveis ficam limitadas aos registros já sincronizados ou exportados |
+| Interrupção da troca por proximidade ou conflito de identidade entre cadastros | Preservar lotes gravados e retomar a troca a partir do vetor de versão. Registrar incompatibilidades para análise |
 | A caneta não fornecer pressão ou inclinação | Tratar esses campos como opcionais no banco e no XML |
 
 ## Histórico de versões
@@ -451,3 +508,4 @@ Os dados de caneta ficam em `evento_tracado` para o XML e para a pesquisa, mas n
 | 1.8 | Registro das decisões sobre permissões, backup e transferência de dados do APK | [Gustavo Henrique](https://github.com/GustavoHenriqueRS) | 08/10/2026 | A definir | — |
 | 1.9 | Diagrama de pacotes na visão lógica, com as funcionalidades de cada pacote; esquema lógico do banco; evento de traçado, com a decisão de registrar os traços apagados (Atas 06 e 07); integração entre o modelo de IA e o banco; DER com o CPF, a escolaridade e o sexo do paciente | [Gabriel Lopes de Amorim](https://github.com/BrzGab) | 10/10/2026 | A definir | — |
 | 1.10 | Registro da decisão de cifrar o banco inteiro com SQLCipher e da guarda da chave no Keystore (APP #17), com o risco de perda da chave e o tratamento do banco legado em texto claro; retirada da pendência sobre proteger os demais dados do paciente | [Cláudio Henrique dos Santos Carvalho](https://github.com/claudiohsc) | 13/11/2026 | A definir | — |
+| 1.11 | Documentação da sincronização entre tablets e do perfil de superusuário na R3 | [Daniel Ferreira Nunes](https://github.com/Mach1r0) | 06/12/2026 | A definir | — |
