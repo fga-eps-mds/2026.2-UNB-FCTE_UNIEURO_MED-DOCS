@@ -1,6 +1,6 @@
 {
   "workspace": "Mnema",
-  "coletado_em": "2026-12-07T09:17:16Z",
+  "coletado_em": "2026-12-08T09:14:19Z",
   "colunas_coletadas": true,
   "colunas_fonte": "issue",
   "sprints_velocity": {
@@ -47,24 +47,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQxOA",
           "numero": 7,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:37Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQyMQ",
           "numero": 8,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:42Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzUwNQ",
           "numero": 9,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:49Z",
           "coluna": "New Issues"
         },
         {
@@ -116,24 +116,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQxOA",
           "numero": 7,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:37Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQyMQ",
           "numero": 8,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:42Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzUwNQ",
           "numero": 9,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:49Z",
           "coluna": "New Issues"
         },
         {
@@ -353,24 +353,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQxOA",
           "numero": 7,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:37Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQyMQ",
           "numero": 8,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:42Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzUwNQ",
           "numero": 9,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:49Z",
           "coluna": "New Issues"
         },
         {
@@ -686,24 +686,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQxOA",
           "numero": 7,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:37Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQyMQ",
           "numero": 8,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:42Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzUwNQ",
           "numero": 9,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:49Z",
           "coluna": "New Issues"
         },
         {
@@ -1155,24 +1155,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQxOA",
           "numero": 7,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:37Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQyMQ",
           "numero": 8,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:42Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzUwNQ",
           "numero": 9,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:49Z",
           "coluna": "New Issues"
         },
         {
@@ -1456,24 +1456,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQxOA",
           "numero": 7,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:37Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQyMQ",
           "numero": 8,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:42Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzUwNQ",
           "numero": 9,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:49Z",
           "coluna": "New Issues"
         },
         {
@@ -1909,24 +1909,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQxOA",
           "numero": 7,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:37Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQyMQ",
           "numero": 8,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:42Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzUwNQ",
           "numero": 9,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:49Z",
           "coluna": "New Issues"
         },
         {
@@ -2325,8 +2325,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjU3MTk1OA",
           "numero": 175,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-07T13:53:40Z",
           "coluna": "Review/QA"
         },
         {
@@ -2373,8 +2373,8 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjc3OTg2NQ",
           "numero": 179,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-07T13:53:38Z",
           "coluna": "Review/QA"
         },
         {
@@ -2395,7 +2395,7 @@
       "end_at": "2026-12-21T02:59:00Z",
       "total_points": 0.0,
       "issues_total": 8,
-      "issues_closed": 0,
+      "issues_closed": 5,
       "issues_sem_estimativa": 8,
       "issues": [
         {
@@ -2410,24 +2410,24 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQxOA",
           "numero": 7,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:37Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzQyMQ",
           "numero": 8,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:42Z",
           "coluna": "New Issues"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQyODY1NzUwNQ",
           "numero": 9,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-08T00:08:49Z",
           "coluna": "New Issues"
         },
         {
@@ -2450,16 +2450,16 @@
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjU3MTk1OA",
           "numero": 175,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-07T13:53:40Z",
           "coluna": "Review/QA"
         },
         {
           "id": "Z2lkOi8vcmFwdG9yL0lzc3VlLzQzNjc3OTg2NQ",
           "numero": 179,
           "estimativa": null,
-          "fechada": false,
-          "fechada_em": null,
+          "fechada": true,
+          "fechada_em": "2026-12-07T13:53:38Z",
           "coluna": "Review/QA"
         }
       ]

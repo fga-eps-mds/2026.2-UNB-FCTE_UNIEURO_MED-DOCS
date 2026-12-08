@@ -1,6 +1,6 @@
 {
   "repositorio": "APP",
-  "coletado_em": "2026-12-07T09:16:26Z",
+  "coletado_em": "2026-12-08T09:13:10Z",
   "releases": [
     {
       "tag": "v0.0.1",
@@ -487,6 +487,36 @@
       "commit": "1028de5aad5bac09c5fb127fb26edc0dacb4cf28",
       "publicada_em": "2026-12-07T00:28:39Z",
       "branch": "develop"
+    },
+    {
+      "tag": "v3.0.3",
+      "commit": "d65948f42510470a889b456bd79acae7cbffd840",
+      "publicada_em": "2026-12-07T13:58:24Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v3.0.4",
+      "commit": "2d82e5cf87567c4d3892f90677ab35e34223af2a",
+      "publicada_em": "2026-12-07T19:58:11Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v3.0.5",
+      "commit": "10b725cfc222f9e426f4ddb73bf3896318346ea6",
+      "publicada_em": "2026-12-07T21:08:03Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v3.0.6",
+      "commit": "7b602fc1c312b4d66052e4f9c2cefc5fd9254f9e",
+      "publicada_em": "2026-12-08T00:28:10Z",
+      "branch": "develop"
+    },
+    {
+      "tag": "v3.1.0",
+      "commit": "a8d7e521e8dfc152d12ef749e24d89e8eacc75b4",
+      "publicada_em": "2026-12-08T02:51:47Z",
+      "branch": "main"
     }
   ]
 }
