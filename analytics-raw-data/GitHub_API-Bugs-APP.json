@@ -1,7 +1,13 @@
 {
   "repositorio": "APP",
-  "coletado_em": "2026-12-08T09:14:03Z",
+  "coletado_em": "2026-12-09T09:16:06Z",
   "bugs": [
+    {
+      "numero": 185,
+      "titulo": "[BUG] Cancelar no meio da marcação do exame não cancela",
+      "aberta_em": "2026-12-08T20:00:24Z",
+      "fechada_em": null
+    },
     {
       "numero": 166,
       "titulo": "[BUG] Cancelar no meio do salvamento não cancela",
