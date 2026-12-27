@@ -1,7 +1,7 @@
 {
   "repositorio": "APP",
   "projeto_sonar": "fga-eps-mds_2026.2-UNB-FCTE_UNIEURO_MED-APP",
-  "coletado_em": "2026-12-26T09:09:06Z",
+  "coletado_em": "2026-12-27T09:09:27Z",
   "medidas": {
     "coverage": "98.0",
     "reliability_rating": "1.0",

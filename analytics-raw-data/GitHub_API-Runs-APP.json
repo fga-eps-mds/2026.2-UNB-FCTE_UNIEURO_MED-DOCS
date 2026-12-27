@@ -1,6 +1,6 @@
 {
   "repositorio": "APP",
-  "coletado_em": "2026-12-26T09:09:03Z",
+  "coletado_em": "2026-12-27T09:09:24Z",
   "workflow_runs": [
     {
       "id": 47973519337,
@@ -4930,7 +4930,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T04:38:46Z",
-      "updated_at": "2026-09-28T04:40:18Z",
+      "updated_at": "2026-12-27T04:41:01Z",
       "run_number": 2,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36378600519"
     },
@@ -4942,7 +4942,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T04:38:46Z",
-      "updated_at": "2026-09-28T04:40:06Z",
+      "updated_at": "2026-12-27T04:40:58Z",
       "run_number": 29,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36378600379"
     },
@@ -4954,7 +4954,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T03:37:18Z",
-      "updated_at": "2026-09-28T03:38:51Z",
+      "updated_at": "2026-12-27T03:38:53Z",
       "run_number": 28,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36374433461"
     },
@@ -4966,7 +4966,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T03:28:24Z",
-      "updated_at": "2026-09-28T03:30:00Z",
+      "updated_at": "2026-12-27T03:30:49Z",
       "run_number": 1,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36373851150"
     },
@@ -4978,7 +4978,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T03:28:23Z",
-      "updated_at": "2026-09-28T03:29:43Z",
+      "updated_at": "2026-12-27T03:29:51Z",
       "run_number": 27,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36373850906"
     },
@@ -4990,7 +4990,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T03:06:42Z",
-      "updated_at": "2026-09-28T03:08:02Z",
+      "updated_at": "2026-12-27T03:08:48Z",
       "run_number": 26,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36372404962"
     },
@@ -5002,7 +5002,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T02:57:43Z",
-      "updated_at": "2026-09-28T02:59:08Z",
+      "updated_at": "2026-12-27T02:59:49Z",
       "run_number": 25,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36371811916"
     },
@@ -5014,7 +5014,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T02:18:33Z",
-      "updated_at": "2026-09-28T02:20:04Z",
+      "updated_at": "2026-12-27T02:20:49Z",
       "run_number": 24,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36369324644"
     },
@@ -5026,7 +5026,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T01:47:49Z",
-      "updated_at": "2026-09-28T01:48:44Z",
+      "updated_at": "2026-12-27T01:48:53Z",
       "run_number": 23,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36367350624"
     },
@@ -5038,7 +5038,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T01:25:59Z",
-      "updated_at": "2026-09-28T01:27:25Z",
+      "updated_at": "2026-12-27T01:27:51Z",
       "run_number": 22,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36365947198"
     },
@@ -5050,7 +5050,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-28T00:40:06Z",
-      "updated_at": "2026-09-28T00:41:36Z",
+      "updated_at": "2026-12-27T00:41:51Z",
       "run_number": 21,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36363050337"
     },
@@ -5062,7 +5062,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-27T21:49:54Z",
-      "updated_at": "2026-09-27T21:51:14Z",
+      "updated_at": "2026-12-26T21:51:51Z",
       "run_number": 20,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36353144664"
     },
@@ -5074,7 +5074,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-27T21:03:51Z",
-      "updated_at": "2026-09-27T21:05:09Z",
+      "updated_at": "2026-12-26T21:05:50Z",
       "run_number": 19,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36350308340"
     },
@@ -5086,7 +5086,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-27T20:27:47Z",
-      "updated_at": "2026-09-27T20:29:12Z",
+      "updated_at": "2026-12-26T20:29:51Z",
       "run_number": 18,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36348116591"
     },
@@ -5098,7 +5098,7 @@
       "status": "completed",
       "conclusion": "success",
       "created_at": "2026-09-27T18:06:48Z",
-      "updated_at": "2026-09-27T18:08:18Z",
+      "updated_at": "2026-12-26T18:08:52Z",
       "run_number": 17,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36339432033"
     },
@@ -5110,7 +5110,7 @@
       "status": "completed",
       "conclusion": "failure",
       "created_at": "2026-09-27T16:33:28Z",
-      "updated_at": "2026-09-27T16:34:12Z",
+      "updated_at": "2026-12-26T16:34:50Z",
       "run_number": 16,
       "html_url": "https://github.com/fga-eps-mds/2026.2-UNB-FCTE_UNIEURO_MED-APP/actions/runs/36333678621"
     },
